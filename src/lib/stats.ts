@@ -29,6 +29,8 @@ export const parseYmd = (s: string) => { const [y, m, d] = s.split('-').map(Numb
 export const addDays = (s: string, n: number) => { const d = parseYmd(s); d.setDate(d.getDate() + n); return ymd(d) }
 const iso = (d: Date) => d.toISOString().replace(/\.\d{3}Z$/, 'Z')
 
+export class AuthError extends Error {}
+
 // GoatCounter מגביל ל-4 בקשות בשנייה, לכן הבקשות נשלחות בזו אחר זו
 let last = 0
 async function api<T>(path: string, params: Record<string, string>): Promise<T> {
@@ -45,7 +47,16 @@ async function api<T>(path: string, params: Record<string, string>): Promise<T> 
     throw new Error('אין חיבור לשרת הסטטיסטיקה. בדקו את החיבור לאינטרנט.')
   }
   if (res.status === 429) { await new Promise((r) => setTimeout(r, 1200)); return api(path, params) }
-  if (res.status === 401 || res.status === 403) throw new Error('המפתח אינו תקין, או שאין לו הרשאה "Read statistics".')
+  if (res.status === 401 || res.status === 403) {
+    const txt = await res.text().catch(() => '')
+    const why = (txt.match(/<p>\s*([^<]+)<\/p>/)?.[1] ?? txt.match(/"error"\s*:\s*"([^"]+)"/)?.[1] ?? '').trim()
+    let he = 'המפתח לא התקבל.'
+    if (/verif/i.test(why)) he = 'צריך קודם לאמת את כתובת האימייל בחשבון GoatCounter (לחיצה על הקישור במייל שהם שלחו).'
+    else if (/unknown token/i.test(why)) he = 'GoatCounter לא מכיר את המפתח הזה באתר vitaguide. כנראה שהמפתח נוצר בחשבון אחר (למשל yair770), או שהועתק רק חלק ממנו.'
+    else if (/permission/i.test(why)) he = 'למפתח אין הרשאה "Read statistics". צרו מפתח חדש וסמנו את ההרשאה הזו.'
+    else if (/no Authorization/i.test(why)) he = 'המפתח ריק.'
+    throw new AuthError(`${he}${why ? ` (הודעת השרת: ${why})` : ''}`)
+  }
   if (!res.ok) throw new Error(`שגיאה בקבלת הנתונים (${res.status})`)
   return res.json() as Promise<T>
 }

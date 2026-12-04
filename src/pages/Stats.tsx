@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom'
 import { BarChart3, RefreshCw, LogOut, KeyRound } from 'lucide-react'
 import { PageHeader } from '../components/ui'
 import {
-  ADMIN_LOCK, COUNTING_START, addDays, fetchStats, fetchSummary, getToken, lockToken, parseYmd, setToken, unlockToken, ymd,
+  ADMIN_LOCK, AuthError, COUNTING_START, addDays, fetchStats, fetchSummary, getToken, lockToken, parseYmd, setToken, unlockToken, ymd,
   type DayRow, type Row, type Stats as StatsData,
 } from '../lib/stats'
 
@@ -100,9 +100,9 @@ function Chart({ rows }: { rows: DayRow[] }) {
   )
 }
 
-function Login({ onDone }: { onDone: () => void }) {
+function Login({ onDone, initialError = '' }: { onDone: () => void; initialError?: string }) {
   const [v, setV] = useState('')
-  const [err, setErr] = useState('')
+  const [err, setErr] = useState(initialError)
   const [busy, setBusy] = useState(false)
   const submit = async () => {
     const s = v.trim()
@@ -134,8 +134,7 @@ function Login({ onDone }: { onDone: () => void }) {
       <details className="card mt-4 p-4 text-sm leading-relaxed">
         <summary className="cursor-pointer font-semibold">איך משיגים את מפתח ה-API? (פעם אחת)</summary>
         <ol className="mt-2 list-decimal space-y-1 ps-5">
-          <li>נכנסים ל-<span dir="ltr">vitaguide.goatcounter.com</span> ומתחברים.</li>
-          <li>למעלה: <b dir="ltr">Settings</b>, ואז הלשונית <b dir="ltr">API</b>.</li>
+          <li>מתחברים ל-GoatCounter ופותחים את <a className="font-semibold text-teal-700 underline dark:text-teal-300" dir="ltr" href="https://vitaguide.goatcounter.com/user/api" target="_blank" rel="noopener">vitaguide.goatcounter.com/user/api</a> (בכתובת חייב להופיע vitaguide).</li>
           <li>לוחצים <b dir="ltr">New API token</b>, נותנים שם (למשל: stats), ומסמנים רק <b dir="ltr">Read statistics</b>.</li>
           <li>לוחצים <b dir="ltr">Create</b>, מעתיקים את המפתח הארוך ומדביקים כאן.</li>
         </ol>
@@ -157,6 +156,7 @@ export default function Stats() {
   const [at, setAt] = useState<Date>()
   const [pass, setPass] = useState('')
   const [lockCode, setLockCode] = useState('')
+  const [authErr, setAuthErr] = useState('')
 
   const load = useCallback(async (f: string, t: string, withSummary: boolean) => {
     setLoading(true); setError(''); setProgress(0)
@@ -165,6 +165,7 @@ export default function Stats() {
       setData(await fetchStats(f, t, setProgress))
       setAt(new Date())
     } catch (e) {
+      if (e instanceof AuthError) { try { localStorage.removeItem('vg-admin-token') } catch { /* */ } setAuthErr(e.message); setLogged(false); return }
       setError(e instanceof Error ? e.message : 'שגיאה')
     } finally { setLoading(false) }
   }, [])
@@ -175,7 +176,7 @@ export default function Stats() {
   const custom = (f: string, t: string) => { setPreset('custom'); setRange([f, t]) }
   const rows = useMemo(() => (data ? groupRows(data.daily, group) : []), [data, group])
 
-  if (!logged) return <Login onDone={() => setLogged(true)} />
+  if (!logged) return <Login key={authErr} initialError={authErr} onDone={() => { setAuthErr(''); setLogged(true) }} />
 
   return (
     <div className="mx-auto max-w-4xl space-y-4">
