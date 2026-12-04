@@ -13,6 +13,7 @@ const GuidePage = lazy(() => import('./pages/Guides').then((m) => ({ default: m.
 const Favorites = lazy(() => import('./pages/Favorites'))
 const About = lazy(() => import('./pages/About'))
 const Install = lazy(() => import('./pages/Install'))
+const Stats = lazy(() => import('./pages/Stats'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 
 const Loading = () => (
@@ -38,6 +39,7 @@ export default function App() {
             <Route path="/favorites" element={<Favorites />} />
             <Route path="/about" element={<About />} />
             <Route path="/install" element={<Install />} />
+            <Route path="/stats" element={<Stats />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>

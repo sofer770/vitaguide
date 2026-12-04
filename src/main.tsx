@@ -9,7 +9,15 @@ import { initAnalytics, trackEvent } from './lib/analytics'
 initInstallCapture()
 initAnalytics()
 
-// פתיחה כאפליקציה מותקנת – נספר פעם אחת בכל פתיחה (סשן)
+// פתיחה כאפליקציה מותקנת – נספר פעם אחת בכל פתיחה (סשן).
+// התקנה חדשה – נספרת פעם אחת בכל מכשיר, בפתיחה הראשונה של האפליקציה המותקנת (עובד גם באייפון).
+try {
+  const kind = platform.isNative() ? 'android-apk' : platform.isStandalone() ? (platform.isIOS() ? 'pwa-ios' : platform.isAndroid() ? 'pwa-android' : 'pwa-desktop') : ''
+  if (kind && !localStorage.getItem('vg-installed')) {
+    localStorage.setItem('vg-installed', '1')
+    trackEvent(`installed-${kind}`, `התקנה חדשה: ${kind}`)
+  }
+} catch { /* */ }
 try {
   if (!sessionStorage.getItem('vg-launch')) {
     sessionStorage.setItem('vg-launch', '1')

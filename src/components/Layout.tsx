@@ -149,7 +149,7 @@ export default function Layout({ children }: { children: ReactNode }) {
     const p = loc.pathname
     const item = p.startsWith('/item/') ? getItem(p.slice(6)) : undefined
     const guide = p.startsWith('/guides/') ? guides.find((g) => g.id === p.slice(8)) : undefined
-    trackPage(p, item ? item.nameHe : guide ? guide.title : PAGE_TITLES[p] ?? p)
+    if (p !== '/stats') trackPage(p, item ? item.nameHe : guide ? guide.title : PAGE_TITLES[p] ?? p)
   }, [loc.pathname])
   return (
     <div className="flex min-h-dvh">
