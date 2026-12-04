@@ -1,0 +1,33 @@
+@import '@fontsource-variable/heebo';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; }
+  html, body { overflow-x: clip; }
+  body { @apply bg-[#f4f8f7] text-navy-900 antialiased dark:bg-navy-950 dark:text-slate-100; font-feature-settings: 'kern'; }
+  :focus-visible { @apply outline-none ring-2 ring-teal-500 ring-offset-2 ring-offset-white dark:ring-offset-navy-950; }
+  ::selection { @apply bg-teal-200 text-navy-900; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+}
+
+@layer components {
+  .card { @apply rounded-2xl bg-white shadow-card ring-1 ring-navy-900/5 dark:bg-navy-900 dark:ring-white/10; }
+  .card-hover { @apply transition duration-200 hover:-translate-y-0.5 hover:shadow-lift; }
+  .chip { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition active:scale-[.98] disabled:opacity-50; }
+  .btn-primary { @apply btn bg-teal-600 text-white hover:bg-teal-700 dark:bg-teal-500 dark:text-navy-950 dark:hover:bg-teal-400; }
+  .btn-ghost { @apply btn bg-navy-900/5 text-navy-800 hover:bg-navy-900/10 dark:bg-white/10 dark:text-slate-100 dark:hover:bg-white/15; }
+  .h-section { @apply text-lg font-bold text-navy-900 dark:text-white; }
+  .muted { @apply text-navy-700/70 dark:text-slate-400; }
+  .ev-strong { @apply bg-emerald-100 text-emerald-800 dark:bg-emerald-400/15 dark:text-emerald-300; }
+  .ev-moderate { @apply bg-teal-100 text-teal-800 dark:bg-teal-400/15 dark:text-teal-300; }
+  .ev-limited { @apply bg-amber-100 text-amber-800 dark:bg-amber-400/15 dark:text-amber-300; }
+  .ev-insufficient { @apply bg-rose-100 text-rose-800 dark:bg-rose-400/15 dark:text-rose-300; }
+  .table-clean { @apply w-full text-sm; }
+  .table-clean th { @apply bg-sage-50 px-3 py-2 text-start font-semibold text-navy-800 dark:bg-white/5 dark:text-slate-200; }
+  .table-clean td { @apply border-t border-navy-900/5 px-3 py-2 align-top dark:border-white/10; }
+  .safe-bottom { padding-bottom: max(env(safe-area-inset-bottom), 0.5rem); }
+  .safe-top { padding-top: env(safe-area-inset-top); }
+}

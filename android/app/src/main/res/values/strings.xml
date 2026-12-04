@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">VitaGuide</string>
+    <string name="title_activity_main">VitaGuide</string>
+    <string name="package_name">il.co.elhabriut.vitaguide</string>
+    <string name="custom_url_scheme">il.co.elhabriut.vitaguide</string>
+</resources>
