@@ -41,6 +41,7 @@ export default function Install() {
         ) : (
           <p className="text-sm muted">קובץ APK עדיין לא פורסם באתר זה. בינתיים ההתקנה מהדפדפן (אפשרות א') נותנת חוויה זהה, כולל עבודה ללא אינטרנט.</p>
         )}
+        <p className="text-sm muted">מתקינים פעם אחת בלבד: האפליקציה מתעדכנת לבד, בלי להוריד ולהתקין מחדש.</p>
         <p className="text-sm muted">הפצה ב-Google Play מחייבת תשלום חד-פעמי לחשבון מפתח והיא אופציונלית.</p>
       </Card>
 

@@ -1,5 +1,5 @@
 # בונה בחינם בענן של GitHub, בכל עדכון לענף main (או בהפעלה ידנית מלשונית Actions):
-# 1. קובץ APK לאנדרואיד (מופיע ב-Artifacts של הריצה)
+# 1. קובץ APK לאנדרואיד (מופיע ב-Artifacts של הריצה). ה-APK טוען את האתר ומתעדכן לבד – מתקינים פעם אחת בלבד
 # 2. האתר/PWA, כולל קובץ ה-APK בנתיב downloads/VitaGuide.apk
 # 3. פרסום האתר ב-GitHub Pages (חד-פעמי: Settings ← Pages ← Source: GitHub Actions)
 name: Build APK and deploy site
@@ -32,8 +32,12 @@ jobs:
       - name: Build web app
         run: npm run build
       - name: Build Android APK
+        # האפליקציה טוענת את האתר המפורסם, כך שעדכוני תוכן מגיעים אוטומטית בלי התקנה מחדש
+        env:
+          CAP_SERVER_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
         run: |
           npx cap sync android
+          sed -i "s#__APP_URL__#${CAP_SERVER_URL}#" android/app/src/main/assets/public/offline.html
           cd android && chmod +x gradlew && ./gradlew assembleDebug --no-daemon
       - name: Add APK to the site and rebuild
         run: |
