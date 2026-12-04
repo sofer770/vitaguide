@@ -1,4 +1,4 @@
-// תמונת שיתוף (Open Graph) לוואטסאפ/פייסבוק: 1200x630. הרצה: node scripts/gen-og-image.cjs
+// (לא בשימוש כרגע – תמונת השיתוף היא public/og-icon.jpg, האייקון בלבד) תמונת שיתוף רחבה 1200x630.
 const { chromium } = require('playwright')
 const fs = require('fs'), path = require('path')
 const root = path.resolve(__dirname, '..')
@@ -23,6 +23,6 @@ p{font-size:42px;font-weight:600;margin:6px 0 0;line-height:1.3}
 ;(async () => {
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1200, height: 630 } })
   await p.setContent(html); await p.waitForTimeout(300)
-  await p.screenshot({ path: path.join(root, 'public/og-image.jpg'), type: 'jpeg', quality: 85 })
-  await b.close(); console.log('public/og-image.jpg ✓')
+  await p.screenshot({ path: path.join(root, 'public/og-image-wide.jpg'), type: 'jpeg', quality: 85 })
+  await b.close(); console.log('public/og-image-wide.jpg ✓')
 })()
