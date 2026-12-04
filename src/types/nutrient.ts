@@ -130,7 +130,8 @@ export interface Nutrient {
     notes: string[]
   }
   forms?: ChemicalForm[]
-  combinations?: { good: Combination[]; avoid: Combination[] }
+  /** good = מומלץ (משפר ספיגה/פעולה), ok = מותר (אין אינטראקציה משמעותית ידועה), avoid = להימנע / להפריד */
+  combinations?: { good: Combination[]; ok?: Combination[]; avoid: Combination[] }
   interactions: {
     nutrients: string[]
     drugs: string[]

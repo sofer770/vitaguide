@@ -1,5 +1,5 @@
 // נקודת כניסה לשכבת הנתונים. להוספת פריט: להוסיף אותו לאחד מקובצי items/ – הממשק יתעדכן אוטומטית.
-import type { Nutrient, Category, SubCategory, Evidence } from '../types/nutrient'
+import type { Nutrient, Category, SubCategory, Evidence, Combination, ScienceSource } from '../types/nutrient'
 import { fatSolubleVitamins } from './items/vitamins-fat'
 import { waterSolubleVitamins } from './items/vitamins-water'
 import { macroMinerals } from './items/minerals-macro'
@@ -8,6 +8,7 @@ import { supplementsA } from './items/supplements-a'
 import { supplementsB } from './items/supplements-b'
 import { supplementsC } from './items/supplements-c'
 import { extraCombinations } from './items/combinations-vitamins'
+import { allCombinations } from './items/combinations-all'
 
 export const CONTENT_VERSION = '2026.12.2'
 
@@ -19,15 +20,18 @@ const allItems: Nutrient[] = [
 
 // מיזוג שילובים משלימים (combinations-vitamins.ts) לתוך הפריטים, ללא כפילויות
 export const items: Nutrient[] = allItems.map((i) => {
-  const extra = extraCombinations[i.id]
-  if (!extra) return i
-  const base = i.combinations ?? { good: [], avoid: [] }
-  const merge = <T extends { label: string }>(a: T[], b: T[]) => [...a, ...b.filter((x) => !a.some((y) => y.label === x.label))]
-  return {
-    ...i,
-    combinations: { good: merge(base.good, extra.good), avoid: merge(base.avoid, extra.avoid) },
-    sources: [...i.sources, ...(extra.sources ?? []).filter((s) => !i.sources.some((x) => x.url === s.url))],
+  type E = { good?: Combination[]; ok?: Combination[]; avoid?: Combination[]; sources?: ScienceSource[] }
+  const extras = [extraCombinations[i.id], allCombinations[i.id]].filter(Boolean) as E[]
+  if (!extras.length) return i
+  const merge = <T extends { label: string }>(a: T[], b: T[] = []) => [...a, ...b.filter((x) => !a.some((y) => y.label === x.label))]
+  let c = { good: i.combinations?.good ?? [], ok: i.combinations?.ok ?? [], avoid: i.combinations?.avoid ?? [] }
+  let sources = i.sources
+  for (const e of extras) {
+    c = { good: merge(c.good, e.good), ok: merge(c.ok, e.ok), avoid: merge(c.avoid, e.avoid) }
+    const es = e.sources ?? []
+    sources = [...sources, ...es.filter((s) => !sources.some((x) => x.url === s.url))]
   }
+  return { ...i, combinations: c, sources }
 })
 
 const byId = new Map(items.map((i) => [i.id, i]))

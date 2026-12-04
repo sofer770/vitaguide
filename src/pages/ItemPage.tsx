@@ -3,7 +3,7 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import {
   Info, Activity, Stethoscope, TrendingDown, TrendingUp, Apple, Gauge, Shuffle, ShieldAlert, Library,
-  FlaskConical, Share2, AlertTriangle, CheckCircle2, XCircle, ExternalLink, Clock, Pill, Link2,
+  FlaskConical, Share2, AlertTriangle, CheckCircle2, XCircle, CircleDot, ExternalLink, Clock, Pill, Link2,
 } from 'lucide-react'
 import { getItem, CATEGORY_META, SUB_META, NATURE_META, EVIDENCE_META } from '../data'
 import { useApp } from '../store/AppContext'
@@ -19,7 +19,7 @@ const SECTIONS = [
   { id: 'excess', label: 'עודף', icon: TrendingUp },
   { id: 'foods', label: 'מזונות', icon: Apple },
   { id: 'dosage', label: 'מינון', icon: Gauge },
-  { id: 'forms', label: 'צורות ושילובים', icon: FlaskConical },
+  { id: 'forms', label: 'שילובים', icon: FlaskConical },
   { id: 'interactions', label: 'אינטראקציות', icon: Shuffle },
   { id: 'cautions', label: 'זהירות', icon: ShieldAlert },
   { id: 'sources', label: 'מקורות', icon: Library },
@@ -69,15 +69,16 @@ function Sub({ title, children }: { title: string; children: ReactNode }) {
   )
 }
 
-function CombinationList({ list, good }: { list: Combination[]; good: boolean }) {
+function CombinationList({ list, tone }: { list: Combination[]; tone: 'good' | 'ok' | 'avoid' }) {
+  const good = tone === 'good'
   return (
     <ul className="space-y-2">
       {list.map((c, i) => {
         const other = c.with ? getItem(c.with) : undefined
         return (
-          <li key={i} className={`rounded-xl p-3 ring-1 ${good ? 'bg-emerald-50/60 ring-emerald-200 dark:bg-emerald-400/5 dark:ring-emerald-400/20' : 'bg-rose-50/60 ring-rose-200 dark:bg-rose-400/5 dark:ring-rose-400/20'}`}>
+          <li key={i} className={`rounded-xl p-3 ring-1 ${good ? 'bg-emerald-50/60 ring-emerald-200 dark:bg-emerald-400/5 dark:ring-emerald-400/20' : tone === 'ok' ? 'bg-sky-50/60 ring-sky-200 dark:bg-sky-400/5 dark:ring-sky-400/20' : 'bg-rose-50/60 ring-rose-200 dark:bg-rose-400/5 dark:ring-rose-400/20'}`}>
             <div className="flex flex-wrap items-center gap-2 font-bold">
-              {good ? <CheckCircle2 className="h-4 w-4 text-emerald-600" /> : <XCircle className="h-4 w-4 text-rose-600" />}
+              {good ? <CheckCircle2 className="h-4 w-4 text-emerald-600" /> : tone === 'ok' ? <CircleDot className="h-4 w-4 text-sky-600" /> : <XCircle className="h-4 w-4 text-rose-600" />}
               {other ? <Link to={`/item/${other.id}`} className="underline decoration-dotted underline-offset-4 hover:text-teal-700 dark:hover:text-teal-300">{c.label}</Link> : c.label}
               {c.evidence && <EvidenceBadge level={c.evidence} />}
             </div>
@@ -246,9 +247,15 @@ export default function ItemPage() {
       </Section>
 
       {(item.forms?.length || item.combinations) && (
-        <Section id="forms" title="צורות כימיות ושילובים" icon={FlaskConical}>
-          {item.forms?.length ? (
-            <Sub title="צורות בתוספים">
+        <Section id="forms" title={item.forms?.length ? 'שילובים וצורות כימיות' : 'שילובים'} icon={FlaskConical}>
+          {item.combinations && (
+            <div className="grid gap-4 lg:grid-cols-3">
+              <Sub title="✓ מומלץ לשלב">{item.combinations.good.length ? <CombinationList list={item.combinations.good} tone="good" /> : <p className="rounded-xl bg-navy-900/[.03] p-3 text-sm muted dark:bg-white/5">לא ידוע על שילוב שהוכח כמשפר את הספיגה או הפעולה.</p>}</Sub>
+              <Sub title="○ מותר לשלב">{item.combinations.ok?.length ? <CombinationList list={item.combinations.ok} tone="ok" /> : <p className="rounded-xl bg-navy-900/[.03] p-3 text-sm muted dark:bg-white/5">אין מידע נוסף.</p>}</Sub>
+              <Sub title="✗ להימנע / להפריד">{item.combinations.avoid.length ? <CombinationList list={item.combinations.avoid} tone="avoid" /> : <p className="rounded-xl bg-navy-900/[.03] p-3 text-sm muted dark:bg-white/5">לא ידוע על שילוב שיש להימנע ממנו. נוטלי תרופות קבועות יתייעצו עם רוקח.</p>}</Sub>
+            </div>
+          )}
+          {item.forms?.length ? <div className="mt-6">            <Sub title="צורות בתוספים">
               <div className="grid gap-3 md:grid-cols-2">
                 {item.forms.map((f) => (
                   <div key={f.name} className="rounded-xl p-3.5 ring-1 ring-navy-900/10 dark:ring-white/10">
@@ -266,13 +273,7 @@ export default function ItemPage() {
                 ))}
               </div>
             </Sub>
-          ) : null}
-          {item.combinations && (
-            <div className="mt-5 grid gap-4 md:grid-cols-2">
-              <Sub title="שילובים מומלצים">{item.combinations.good.length ? <CombinationList list={item.combinations.good} good /> : <p className="text-sm muted">-</p>}</Sub>
-              <Sub title="שילובים להימנע / להפריד">{item.combinations.avoid.length ? <CombinationList list={item.combinations.avoid} good={false} /> : <p className="text-sm muted">-</p>}</Sub>
-            </div>
-          )}
+</div> : null}
           <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm font-semibold text-teal-700 dark:text-teal-300">
             <Link to="/combinations" className="hover:underline">למדריך "שילובים: מה עם מה?" ←</Link>
             <Link to="/guides/magnesium-forms" className="hover:underline">למדריך הצורות הכימיות של המינרלים ←</Link>
