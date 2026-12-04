@@ -4,7 +4,7 @@
 // לא נשלחים: מועדפים, היסטוריה, מילות חיפוש או כל מידע מזהה.
 
 /** הקוד שנבחר בהרשמה ל-GoatCounter. ריק = הסטטיסטיקה כבויה. */
-export const GC_CODE = ''
+export const GC_CODE = 'vitaguide'
 
 type GC = { count: (v: { path: string; title?: string; event?: boolean }) => void }
 declare global { interface Window { goatcounter?: GC & { no_onload?: boolean } } }
