@@ -40,11 +40,18 @@ async function api<T>(path: string, params: Record<string, string>): Promise<T> 
   if (wait > 0) await new Promise((r) => setTimeout(r, wait))
   last = Date.now()
   const url = `${API}${path}?${new URLSearchParams(params)}`
-  let res: Response
-  try {
-    res = await fetch(url, { headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' } })
-  } catch {
-    throw new Error('אין חיבור לשרת הסטטיסטיקה. בדקו את החיבור לאינטרנט.')
+  let res: Response | undefined
+  for (let attempt = 0; attempt < 3 && !res; attempt++) {
+    try {
+      res = await fetch(url, { headers: { Authorization: `Bearer ${token}` }, cache: 'no-store' })
+    } catch {
+      if (attempt < 2) await new Promise((r) => setTimeout(r, 1500 * (attempt + 1)))
+    }
+  }
+  if (!res) {
+    throw new Error(navigator.onLine === false
+      ? 'אין חיבור לאינטרנט.'
+      : 'הדפדפן לא הצליח להתחבר ל-goatcounter.com. בדרך כלל זה חוסם פרסומות, "הגנת מעקב" או מצב פרטיות בדפדפן (למשל Brave, סמסונג אינטרנט, AdGuard). אפשר לאשר את האתר בחוסם, או לפתוח את הקישור בכרום רגיל.')
   }
   if (res.status === 429) { await new Promise((r) => setTimeout(r, 1200)); return api(path, params) }
   if (res.status === 401 || res.status === 403) {
