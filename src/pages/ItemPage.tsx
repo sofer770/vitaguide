@@ -10,6 +10,7 @@ import { useApp } from '../store/AppContext'
 import type { ChemicalForm, Combination, Nutrient } from '../types/nutrient'
 import { NutrientBadge, EvidenceBadge, FavoriteButton, CompareButton, EmptyState } from '../components/ui'
 import { DoseChart, FoodBars } from '../components/Charts'
+import { trackEvent } from '../lib/analytics'
 
 const SECTIONS = [
   { id: 'general', label: 'כללי', icon: Info },
@@ -115,6 +116,7 @@ export default function ItemPage() {
 
   const share = async () => {
     const url = location.href
+    trackEvent('share-item', 'שיתוף פריט')
     try {
       if (navigator.share) await navigator.share({ title: `${item.nameHe} – VitaGuide`, text: item.summary, url })
       else { await navigator.clipboard.writeText(url); setShared(true); setTimeout(() => setShared(false), 2000) }

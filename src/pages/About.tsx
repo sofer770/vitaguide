@@ -5,6 +5,7 @@ import { Info, Moon, Sun, Trash2, ShieldCheck, Database, RefreshCw, Download } f
 import { items, guides, CONTENT_VERSION, EVIDENCE_META } from '../data'
 import { useApp } from '../store/AppContext'
 import { storage } from '../lib/storage'
+import { isAdmin, setAdmin } from '../lib/analytics'
 import { PageHeader, EvidenceBadge } from '../components/ui'
 import { DISCLAIMER } from '../components/Layout'
 import type { Evidence } from '../types/nutrient'
@@ -14,6 +15,13 @@ export default function About() {
   const [cleared, setCleared] = useState(false)
   const [confirm, setConfirm] = useState(false)
   const verified = items.filter((i) => i.status === 'verified').length
+  // מצב מנהל: 5 הקשות על "גרסת תוכן" – הכניסות מהמכשיר הזה לא ייספרו בסטטיסטיקה
+  const [admin, setAdminState] = useState(isAdmin)
+  const [taps, setTaps] = useState(0)
+  const tapVersion = () => {
+    const n = taps + 1
+    if (n >= 5) { setAdmin(!admin); setAdminState(!admin); setTaps(0) } else setTaps(n)
+  }
 
   const clear = async () => {
     await storage.clearAll(); refresh(); setConfirm(false); setCleared(true)
@@ -22,7 +30,13 @@ export default function About() {
 
   return (
     <div className="mx-auto max-w-3xl space-y-5">
-      <PageHeader title="אודות והגדרות" subtitle={`גרסת תוכן ${CONTENT_VERSION}`} icon={<Info className="h-6 w-6" />} />
+      <PageHeader title="אודות והגדרות" icon={<Info className="h-6 w-6" />} />
+      <button type="button" onClick={tapVersion} className="-mt-4 block text-sm muted" aria-label={`גרסת תוכן ${CONTENT_VERSION}`}>גרסת תוכן {CONTENT_VERSION}</button>
+      {admin && (
+        <p role="status" className="rounded-xl bg-violet-50 p-3 text-sm font-semibold text-violet-800 dark:bg-violet-400/10 dark:text-violet-200">
+          מצב מנהל פעיל: הכניסות מהמכשיר הזה לא נספרות בסטטיסטיקה. (לביטול: 5 הקשות על "גרסת תוכן")
+        </p>
+      )}
 
       <section className="card border-s-4 border-amber-400 p-5" aria-labelledby="disc">
         <h2 id="disc" className="mb-2 flex items-center gap-2 font-bold"><ShieldCheck className="h-5 w-5 text-amber-500" /> הבהרה רפואית</h2>
@@ -70,7 +84,8 @@ export default function About() {
 
       <section className="card p-5 text-sm leading-relaxed" aria-labelledby="privacy">
         <h2 id="privacy" className="mb-2 font-bold">פרטיות</h2>
-        <p>האפליקציה אינה אוספת מידע אישי, אינה דורשת הרשמה ואינה שולחת נתונים לשרת. מועדפים, היסטוריית צפייה וחיפושים נשמרים במכשיר בלבד (IndexedDB) ואפשר למחוק אותם בכל רגע.</p>
+        <p>האפליקציה אינה אוספת מידע אישי ואינה דורשת הרשמה. מועדפים, היסטוריית צפייה וחיפושים נשמרים במכשיר בלבד (IndexedDB) ואפשר למחוק אותם בכל רגע.</p>
+        <p className="mt-2">לשיפור האפליקציה נאספת סטטיסטיקת שימוש אנונימית בלבד (GoatCounter): אילו עמודים נצפו, סוג הדפדפן והמכשיר, מדינה, ומספר ההתקנות. לא נעשה שימוש בעוגיות, ולא נאסף מידע שמזהה אדם, כמו שם, כתובת IP מלאה או מילות חיפוש.</p>
       </section>
     </div>
   )

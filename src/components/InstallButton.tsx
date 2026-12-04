@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom'
 import { Download, Smartphone, Monitor, Share, PlusSquare, CheckCircle2 } from 'lucide-react'
 import { useInstall } from '../lib/install'
 import { Modal } from './ui'
+import { trackEvent } from '../lib/analytics'
 
 export const APK_URL = 'downloads/VitaGuide.apk'
 
@@ -30,6 +31,7 @@ export default function InstallButton() {
       const r = await inst.prompt()
       if (r !== 'unavailable') return
     }
+    trackEvent(inst.isIOS ? 'install-help-ios' : 'install-help-generic', inst.isIOS ? 'התקנה: נפתחו הוראות אייפון' : 'התקנה: נפתחו הוראות התקנה')
     setHelp(inst.isIOS ? 'ios' : 'generic')
   }
 
@@ -65,7 +67,7 @@ export default function InstallButton() {
       <Modal open={help === 'generic'} onClose={() => setHelp(null)} title="התקנת האפליקציה">
         <div className="space-y-4 text-sm">
           {inst.isAndroid && apk && (
-            <a href={APK_URL} download className="btn-primary w-full py-3 text-base">
+            <a href={APK_URL} download onClick={() => trackEvent('apk-download', 'הורדת APK')} className="btn-primary w-full py-3 text-base">
               <Download className="h-5 w-5" /> הורדת קובץ התקנה לאנדרואיד (APK)
             </a>
           )}

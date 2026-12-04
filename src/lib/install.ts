@@ -1,6 +1,7 @@
 // ניהול התקנת האפליקציה: לכידת אירוע beforeinstallprompt (Chrome / Edge / Android),
 // זיהוי iOS (התקנה ידנית דרך Safari), זיהוי מצב מותקן (standalone) והרצה בתוך אפליקציית Capacitor.
 import { useEffect, useState } from 'react'
+import { trackEvent } from './analytics'
 
 interface BIPEvent extends Event {
   prompt: () => Promise<void>
@@ -20,6 +21,7 @@ export function initInstallCapture() {
   })
   addEventListener('appinstalled', () => {
     deferred = null
+    trackEvent('install-done', 'התקנה: הושלמה')
     try { localStorage.setItem('vg-installed', '1') } catch { /* */ }
     emit()
   })
@@ -57,6 +59,7 @@ export function useInstall() {
       if (!deferred) return 'unavailable'
       await deferred.prompt()
       const { outcome } = await deferred.userChoice
+      trackEvent(outcome === 'accepted' ? 'install-accepted' : 'install-dismissed', outcome === 'accepted' ? 'התקנה: המשתמש אישר' : 'התקנה: המשתמש ביטל')
       deferred = null
       emit()
       return outcome

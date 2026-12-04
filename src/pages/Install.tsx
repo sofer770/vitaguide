@@ -4,6 +4,7 @@ import { Download, Smartphone, Monitor, Tablet, Apple, CheckCircle2 } from 'luci
 import { PageHeader } from '../components/ui'
 import InstallButton, { APK_URL, useApkAvailable } from '../components/InstallButton'
 import { useInstall } from '../lib/install'
+import { trackEvent } from '../lib/analytics'
 
 function Card({ icon, title, children, highlight }: { icon: ReactNode; title: string; children: ReactNode; highlight?: boolean }) {
   return (
@@ -37,7 +38,7 @@ export default function Install() {
         <Steps list={[<>פותחים את הכתובת ב-<b>Chrome</b>.</>, <>לוחצים על כפתור ההתקנה בדף הבית, או בתפריט ⋮ בוחרים <b>"התקנת אפליקציה"</b>.</>, 'מאשרים. האפליקציה מופיעה במגירת האפליקציות.']} />
         <h3 className="pt-2 font-bold">אפשרות ב' – קובץ APK</h3>
         {apk ? (
-          <Steps list={[<><a href={APK_URL} download className="font-semibold text-teal-700 underline dark:text-teal-300">מורידים את קובץ ה-APK</a>.</>, <>פותחים את הקובץ. אם מופיעה אזהרה, מאשרים <b>"התקנה ממקורות לא ידועים"</b> עבור הדפדפן.</>, 'מתקינים ופותחים.']} />
+          <Steps list={[<><a href={APK_URL} download onClick={() => trackEvent('apk-download', 'הורדת APK')} className="font-semibold text-teal-700 underline dark:text-teal-300">מורידים את קובץ ה-APK</a>.</>, <>פותחים את הקובץ. אם מופיעה אזהרה, מאשרים <b>"התקנה ממקורות לא ידועים"</b> עבור הדפדפן.</>, 'מתקינים ופותחים.']} />
         ) : (
           <p className="text-sm muted">קובץ APK עדיין לא פורסם באתר זה. בינתיים ההתקנה מהדפדפן (אפשרות א') נותנת חוויה זהה, כולל עבודה ללא אינטרנט.</p>
         )}

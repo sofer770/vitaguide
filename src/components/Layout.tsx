@@ -1,11 +1,13 @@
 // מבנה המסך: סרגל עליון (עם כפתור חזרה בכל עמוד), Sidebar במחשב/טאבלט, Bottom Navigation במובייל,
 // הודעת אופליין, הודעת עדכון גרסה, הבהרה רפואית קבועה ו-Footer.
-import { useEffect, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { NavLink, Link, useLocation, useNavigate } from 'react-router-dom'
 import { Home, Search, LayoutGrid, GitCompareArrows, BookOpen, Heart, Info, Moon, Sun, ArrowRight, WifiOff, Download, Shuffle } from 'lucide-react'
 import { useApp } from '../store/AppContext'
 import Footer from './Footer'
 import UpdatePrompt from './UpdatePrompt'
+import { trackPage } from '../lib/analytics'
+import { getItem, guides } from '../data'
 
 const NAV = [
   { to: '/', label: 'בית', icon: Home, end: true },
@@ -17,6 +19,11 @@ const NAV = [
   { to: '/favorites', label: 'מועדפים', icon: Heart },
 ]
 const MOBILE_NAV = [NAV[0], NAV[1], NAV[2], NAV[3], NAV[4], NAV[6]]
+
+const PAGE_TITLES: Record<string, string> = {
+  '/': 'דף הבית', '/search': 'חיפוש', '/browse': 'קטגוריות', '/combinations': 'שילובים', '/compare': 'השוואה',
+  '/guides': 'מדריכים', '/favorites': 'מועדפים', '/about': 'אודות', '/install': 'מדריך התקנה',
+}
 
 export const DISCLAIMER =
   'המידע באפליקציה מיועד למטרות לימוד והעשרה בלבד ואינו מהווה ייעוץ רפואי, אבחון או המלצה לטיפול. לפני נטילת תוסף תזונה, במיוחד במצבים רפואיים מיוחדים או בשילוב תרופות, יש להתייעץ עם רופא או רוקח.'
@@ -113,6 +120,17 @@ function BottomNav() {
   )
 }
 
+function AdminBanner() {
+  const [msg, setMsg] = useState<string | null>(() => { try { const m = sessionStorage.getItem('vg-admin-msg'); sessionStorage.removeItem('vg-admin-msg'); return m } catch { return null } })
+  useEffect(() => { if (msg) { const t = setTimeout(() => setMsg(null), 8000); return () => clearTimeout(t) } }, [msg])
+  if (!msg) return null
+  return (
+    <div role="status" className="bg-violet-100 px-3 py-2 text-center text-sm font-semibold text-violet-900 dark:bg-violet-400/15 dark:text-violet-200">
+      {msg === 'off' ? 'מצב מנהל הופעל: הכניסות מהמכשיר והדפדפן האלה לא ייספרו בסטטיסטיקה.' : 'מצב מנהל בוטל: המכשיר הזה ייספר שוב בסטטיסטיקה.'}
+    </div>
+  )
+}
+
 function OfflineBanner() {
   const { online } = useApp()
   if (online) return null
@@ -126,11 +144,19 @@ function OfflineBanner() {
 export default function Layout({ children }: { children: ReactNode }) {
   const loc = useLocation()
   useEffect(() => { window.scrollTo({ top: 0 }) }, [loc.pathname])
+  // סטטיסטיקה: צפייה בעמוד (רק הנתיב, בלי מילות חיפוש)
+  useEffect(() => {
+    const p = loc.pathname
+    const item = p.startsWith('/item/') ? getItem(p.slice(6)) : undefined
+    const guide = p.startsWith('/guides/') ? guides.find((g) => g.id === p.slice(8)) : undefined
+    trackPage(p, item ? item.nameHe : guide ? guide.title : PAGE_TITLES[p] ?? p)
+  }, [loc.pathname])
   return (
     <div className="flex min-h-dvh">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:start-2 focus:top-2 focus:z-50 focus:rounded-lg focus:bg-white focus:p-2">דילוג לתוכן</a>
       <Sidebar />
       <div className="flex min-w-0 flex-1 flex-col">
+        <AdminBanner />
         <OfflineBanner />
         <TopBar />
         <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 pb-28 pt-4 md:px-6 md:pb-10">

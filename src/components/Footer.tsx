@@ -1,6 +1,7 @@
 // כותרת תחתונה קבועה בכל מסך: קרדיט, אתר וטלפון.
 // לחיצה על הטלפון פותחת חלונית עם אפשרות לוואטסאפ או לשיחה.
 import { useState } from 'react'
+import { trackEvent } from '../lib/analytics'
 import { MessageCircle, Phone, Globe } from 'lucide-react'
 import { Modal } from './ui'
 
@@ -39,6 +40,7 @@ export default function Footer() {
         <div className="grid gap-3">
           <a
             href={`https://wa.me/${PHONE_INTL}`}
+            onClickCapture={() => trackEvent('contact-whatsapp', 'יצירת קשר: וואטסאפ')}
             target="_blank"
             rel="noopener"
             className="btn justify-start bg-[#25D366] py-3.5 text-base text-white hover:brightness-95"
@@ -46,7 +48,7 @@ export default function Footer() {
           >
             <MessageCircle className="h-6 w-6" /> שליחת הודעה בוואטסאפ
           </a>
-          <a href={`tel:+${PHONE_INTL}`} className="btn-primary justify-start py-3.5 text-base" onClick={() => setOpen(false)}>
+          <a href={`tel:+${PHONE_INTL}`} onClickCapture={() => trackEvent('contact-phone', 'יצירת קשר: שיחה')} className="btn-primary justify-start py-3.5 text-base" onClick={() => setOpen(false)}>
             <Phone className="h-6 w-6" /> חיוג לטלפון
           </a>
           <a href={SITE} target="_blank" rel="noopener" className="btn-ghost justify-start py-3.5 text-base" onClick={() => setOpen(false)}>
