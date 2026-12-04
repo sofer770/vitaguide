@@ -273,7 +273,10 @@ export default function ItemPage() {
               <Sub title="שילובים להימנע / להפריד">{item.combinations.avoid.length ? <CombinationList list={item.combinations.avoid} good={false} /> : <p className="text-sm muted">-</p>}</Sub>
             </div>
           )}
-          <Link to="/guides/magnesium-forms" className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-teal-700 hover:underline dark:text-teal-300">למדריך הצורות הכימיות של כל המינרלים ←</Link>
+          <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm font-semibold text-teal-700 dark:text-teal-300">
+            <Link to="/guides/combinations" className="hover:underline">למדריך "שילובים: מה עם מה?" ←</Link>
+            <Link to="/guides/magnesium-forms" className="hover:underline">למדריך הצורות הכימיות של המינרלים ←</Link>
+          </div>
         </Section>
       )}
 

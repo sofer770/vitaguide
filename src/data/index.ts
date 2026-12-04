@@ -7,14 +7,28 @@ import { traceMinerals } from './items/minerals-trace'
 import { supplementsA } from './items/supplements-a'
 import { supplementsB } from './items/supplements-b'
 import { supplementsC } from './items/supplements-c'
+import { extraCombinations } from './items/combinations-vitamins'
 
-export const CONTENT_VERSION = '2026.12.1'
+export const CONTENT_VERSION = '2026.12.2'
 
-export const items: Nutrient[] = [
+const allItems: Nutrient[] = [
   ...fatSolubleVitamins, ...waterSolubleVitamins,
   ...macroMinerals, ...traceMinerals,
   ...supplementsA, ...supplementsB, ...supplementsC,
 ]
+
+// מיזוג שילובים משלימים (combinations-vitamins.ts) לתוך הפריטים, ללא כפילויות
+export const items: Nutrient[] = allItems.map((i) => {
+  const extra = extraCombinations[i.id]
+  if (!extra) return i
+  const base = i.combinations ?? { good: [], avoid: [] }
+  const merge = <T extends { label: string }>(a: T[], b: T[]) => [...a, ...b.filter((x) => !a.some((y) => y.label === x.label))]
+  return {
+    ...i,
+    combinations: { good: merge(base.good, extra.good), avoid: merge(base.avoid, extra.avoid) },
+    sources: [...i.sources, ...(extra.sources ?? []).filter((s) => !i.sources.some((x) => x.url === s.url))],
+  }
+})
 
 const byId = new Map(items.map((i) => [i.id, i]))
 export const getItem = (id: string) => byId.get(id)

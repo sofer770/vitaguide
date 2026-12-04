@@ -1,8 +1,8 @@
 // רשימת מדריכים + דף מדריך
 import { Link, useParams } from 'react-router-dom'
-import { BookOpen, Clock, ChevronLeft, ShieldCheck, Droplets, FlaskConical, AlertTriangle, ScanText, Activity, Gauge, TestTube } from 'lucide-react'
+import { BookOpen, Clock, ChevronLeft, ShieldCheck, Droplets, FlaskConical, AlertTriangle, ScanText, Activity, Gauge, TestTube, Shuffle } from 'lucide-react'
 
-const ICONS: Record<string, typeof BookOpen> = { BookOpen, ShieldCheck, Droplets, FlaskConical, AlertTriangle, ScanText, Activity, Gauge, TestTube }
+const ICONS: Record<string, typeof BookOpen> = { BookOpen, ShieldCheck, Droplets, FlaskConical, AlertTriangle, ScanText, Activity, Gauge, TestTube, Shuffle }
 import { guides, getItem } from '../data'
 import { PageHeader, EmptyState, ItemCard } from '../components/ui'
 import { SourceRow } from './ItemPage'
