@@ -186,9 +186,17 @@ export default function Stats() {
         <button type="button" className="btn-primary" onClick={() => void load(from, to, true)} disabled={loading}>
           <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} /> {loading ? `טוען… ${Math.round(progress * 100)}%` : 'רענון'}
         </button>
+        <button type="button" className="btn-ghost text-sm" onClick={() => { try { localStorage.removeItem('vg-admin-token') } catch { /* */ } setError(''); setLogged(false) }}><KeyRound className="h-4 w-4" /> החלפת מפתח</button>
         {at && <span className="text-xs muted">עודכן בשעה {at.toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' })}</span>}
       </div>
-      {error && <p role="alert" className="card border-s-4 border-rose-500 p-4 text-sm font-semibold text-rose-700 dark:text-rose-300">{error}</p>}
+      {error && (
+        <div role="alert" className="card border-s-4 border-rose-500 p-4 text-sm font-semibold text-rose-700 dark:text-rose-300">
+          <p>{error}</p>
+          <button type="button" className="btn-ghost mt-2" onClick={() => { try { localStorage.removeItem('vg-admin-token') } catch { /* */ } setAuthErr(''); setError(''); setLogged(false) }}>
+            <KeyRound className="h-4 w-4" /> הכנסת מפתח אחר
+          </button>
+        </div>
+      )}
 
       <section className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3" aria-label="סיכום מבקרים">
         <Kpi label="מבקרים היום" value={sum?.today} />
