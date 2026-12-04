@@ -21,16 +21,16 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with: { node-version: 22, cache: npm }
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with: { distribution: temurin, java-version: 21 }
-      - uses: android-actions/setup-android@v3
 
       - run: npm ci
       - name: Build web app
         run: npm run build
+      # שרתי GitHub כבר כוללים Android SDK (ANDROID_HOME), אין צורך בהתקנה
       - name: Build Android APK
         # האפליקציה טוענת את האתר המפורסם, כך שעדכוני תוכן מגיעים אוטומטית בלי התקנה מחדש
         env:
