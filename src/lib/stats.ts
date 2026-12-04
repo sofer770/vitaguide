@@ -10,7 +10,7 @@ const API = `https://${GC_CODE}.goatcounter.com/api/v0`
 export const COUNTING_START = '2026-12-01'
 
 /** קוד מוצפן של המפתח, נוצר בדף המנהל ("סיסמה קצרה"). ריק = עדיין לא הוגדרה סיסמה קצרה. */
-export const ADMIN_LOCK = ''
+export const ADMIN_LOCK = 'HlwihAftnUneJfHMoUGDzw==.Wy59+qiRzXdYkiQl.YSjVR1Uvy1XQWG2cSIxxPhcag5bcJSob1WxrQm9BL0lhv3y2nRgBC+1sFHh+5EtYJQSYAkzrVTQ6QTNCRDEtTh4bLQ=='
 
 export function getToken() {
   try { return localStorage.getItem(KEY_TOKEN) } catch { return null }
