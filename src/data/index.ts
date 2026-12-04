@@ -10,7 +10,7 @@ import { supplementsC } from './items/supplements-c'
 import { extraCombinations } from './items/combinations-vitamins'
 import { allCombinations } from './items/combinations-all'
 
-export const CONTENT_VERSION = '2026.12.2'
+export const CONTENT_VERSION = '2026.12.3'
 
 const allItems: Nutrient[] = [
   ...fatSolubleVitamins, ...waterSolubleVitamins,
