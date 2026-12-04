@@ -34,6 +34,7 @@ export default function App() {
             <Route path="/compare" element={<Compare />} />
             <Route path="/guides" element={<GuidesList />} />
             <Route path="/guides/:id" element={<GuidePage />} />
+            <Route path="/combinations" element={<GuidePage fixedId="combinations" />} />
             <Route path="/favorites" element={<Favorites />} />
             <Route path="/about" element={<About />} />
             <Route path="/install" element={<Install />} />

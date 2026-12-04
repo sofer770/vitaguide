@@ -33,8 +33,9 @@ export function GuidesList() {
   )
 }
 
-export function GuidePage() {
-  const { id } = useParams()
+export function GuidePage({ fixedId }: { fixedId?: string } = {}) {
+  const params = useParams()
+  const id = fixedId ?? params.id
   const g = guides.find((x) => x.id === id)
   if (!g) return <EmptyState icon={<BookOpen className="h-7 w-7" />} title="המדריך לא נמצא" text="ייתכן שהקישור שגוי." action={<Link to="/guides" className="btn-primary mt-2">לכל המדריכים</Link>} />
   const related = g.related.map((r) => getItem(r)).filter(Boolean)

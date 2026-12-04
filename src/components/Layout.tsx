@@ -2,7 +2,7 @@
 // הודעת אופליין, הודעת עדכון גרסה, הבהרה רפואית קבועה ו-Footer.
 import { useEffect, type ReactNode } from 'react'
 import { NavLink, Link, useLocation, useNavigate } from 'react-router-dom'
-import { Home, Search, LayoutGrid, GitCompareArrows, BookOpen, Heart, Info, Moon, Sun, ArrowRight, WifiOff, Download } from 'lucide-react'
+import { Home, Search, LayoutGrid, GitCompareArrows, BookOpen, Heart, Info, Moon, Sun, ArrowRight, WifiOff, Download, Shuffle } from 'lucide-react'
 import { useApp } from '../store/AppContext'
 import Footer from './Footer'
 import UpdatePrompt from './UpdatePrompt'
@@ -11,11 +11,12 @@ const NAV = [
   { to: '/', label: 'בית', icon: Home, end: true },
   { to: '/search', label: 'חיפוש', icon: Search },
   { to: '/browse', label: 'קטגוריות', icon: LayoutGrid },
+  { to: '/combinations', label: 'שילובים', icon: Shuffle },
   { to: '/compare', label: 'השוואה', icon: GitCompareArrows },
   { to: '/guides', label: 'מדריכים', icon: BookOpen },
   { to: '/favorites', label: 'מועדפים', icon: Heart },
 ]
-const MOBILE_NAV = [NAV[0], NAV[1], NAV[2], NAV[3], NAV[5]]
+const MOBILE_NAV = [NAV[0], NAV[1], NAV[2], NAV[3], NAV[4], NAV[6]]
 
 export const DISCLAIMER =
   'המידע באפליקציה מיועד למטרות לימוד והעשרה בלבד ואינו מהווה ייעוץ רפואי, אבחון או המלצה לטיפול. לפני נטילת תוסף תזונה, במיוחד במצבים רפואיים מיוחדים או בשילוב תרופות, יש להתייעץ עם רופא או רוקח.'
@@ -94,13 +95,13 @@ function Sidebar() {
 function BottomNav() {
   return (
     <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-navy-900/5 bg-white/90 backdrop-blur-lg safe-bottom md:hidden dark:border-white/10 dark:bg-navy-900/90" aria-label="ניווט ראשי">
-      <ul className="mx-auto grid max-w-lg grid-cols-5">
+      <ul className="mx-auto grid max-w-lg grid-cols-6">
         {MOBILE_NAV.map(({ to, label, icon: Icon, end }) => (
           <li key={to}>
-            <NavLink to={to} end={end} className={({ isActive }) => `flex flex-col items-center gap-0.5 py-2 text-[11px] font-medium transition ${isActive ? 'text-teal-600 dark:text-teal-300' : 'text-navy-500 dark:text-slate-400'}`}>
+            <NavLink to={to} end={end} className={({ isActive }) => `flex flex-col items-center gap-0.5 py-2 text-[10.5px] font-medium transition ${isActive ? 'text-teal-600 dark:text-teal-300' : 'text-navy-500 dark:text-slate-400'}`}>
               {({ isActive }) => (
                 <>
-                  <span className={`grid h-8 w-12 place-items-center rounded-full transition ${isActive ? 'bg-teal-100 dark:bg-teal-400/15' : ''}`}><Icon className="h-5 w-5" /></span>
+                  <span className={`grid h-8 w-11 place-items-center rounded-full transition ${isActive ? 'bg-teal-100 dark:bg-teal-400/15' : ''}`}><Icon className="h-5 w-5" /></span>
                   {label}
                 </>
               )}

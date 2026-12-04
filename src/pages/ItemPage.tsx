@@ -274,7 +274,7 @@ export default function ItemPage() {
             </div>
           )}
           <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm font-semibold text-teal-700 dark:text-teal-300">
-            <Link to="/guides/combinations" className="hover:underline">למדריך "שילובים: מה עם מה?" ←</Link>
+            <Link to="/combinations" className="hover:underline">למדריך "שילובים: מה עם מה?" ←</Link>
             <Link to="/guides/magnesium-forms" className="hover:underline">למדריך הצורות הכימיות של המינרלים ←</Link>
           </div>
         </Section>

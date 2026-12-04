@@ -148,7 +148,7 @@ export default function Home() {
           <div className="flex-1"><h3 className="font-bold">צורות כימיות של מינרלים</h3><p className="text-sm muted">ציטראט, ביסגליצינאט, אוקסיד – מה ההבדל?</p></div>
           <ChevronLeft className="h-5 w-5 muted" />
         </Link>
-        <Link to="/guides/combinations" className="card card-hover flex items-center gap-4 p-5 md:col-span-2">
+        <Link to="/combinations" className="card card-hover flex items-center gap-4 p-5 md:col-span-2">
           <div className="grid h-12 w-12 place-items-center rounded-2xl bg-amber-50 text-amber-600 dark:bg-amber-400/10 dark:text-amber-300"><Shuffle className="h-6 w-6" /></div>
           <div className="flex-1"><h3 className="font-bold">שילובים: מה עם מה?</h3><p className="text-sm muted">מה לקחת יחד לספיגה טובה (ברזל + C, D + מגנזיום) ומה להפריד (ברזל וסידן, אבץ ונחושת)</p></div>
           <ChevronLeft className="h-5 w-5 muted" />
