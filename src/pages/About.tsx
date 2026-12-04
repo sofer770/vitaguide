@@ -1,7 +1,7 @@
 // אודות, מתודולוגיה, מקורות והגדרות
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
-import { Info, Moon, Sun, Trash2, ShieldCheck, Database, RefreshCw, Download } from 'lucide-react'
+import { Link, useNavigate } from 'react-router-dom'
+import { Info, Moon, Sun, Trash2, ShieldCheck, Database, RefreshCw, Download, BarChart3 } from 'lucide-react'
 import { items, guides, CONTENT_VERSION, EVIDENCE_META } from '../data'
 import { useApp } from '../store/AppContext'
 import { storage } from '../lib/storage'
@@ -15,12 +15,13 @@ export default function About() {
   const [cleared, setCleared] = useState(false)
   const [confirm, setConfirm] = useState(false)
   const verified = items.filter((i) => i.status === 'verified').length
-  // מצב מנהל: 5 הקשות על "גרסת תוכן" – הכניסות מהמכשיר הזה לא ייספרו בסטטיסטיקה
+  // כניסת מנהל: 5 הקשות על "גרסת תוכן" פותחות את דף הסטטיסטיקה (והמכשיר עובר למצב מנהל שלא נספר)
+  const nav = useNavigate()
   const [admin, setAdminState] = useState(isAdmin)
   const [taps, setTaps] = useState(0)
   const tapVersion = () => {
     const n = taps + 1
-    if (n >= 5) { setAdmin(!admin); setAdminState(!admin); setTaps(0) } else setTaps(n)
+    if (n >= 5) { setAdmin(true); setAdminState(true); setTaps(0); nav('/stats') } else setTaps(n)
   }
 
   const clear = async () => {
@@ -33,9 +34,13 @@ export default function About() {
       <PageHeader title="אודות והגדרות" icon={<Info className="h-6 w-6" />} />
       <button type="button" onClick={tapVersion} className="-mt-4 block text-sm muted" aria-label={`גרסת תוכן ${CONTENT_VERSION}`}>גרסת תוכן {CONTENT_VERSION}</button>
       {admin && (
-        <p role="status" className="rounded-xl bg-violet-50 p-3 text-sm font-semibold text-violet-800 dark:bg-violet-400/10 dark:text-violet-200">
-          מצב מנהל פעיל: הכניסות מהמכשיר הזה לא נספרות בסטטיסטיקה. (לביטול: 5 הקשות על "גרסת תוכן")
-        </p>
+        <div role="status" className="rounded-xl bg-violet-50 p-3 text-sm font-semibold text-violet-800 dark:bg-violet-400/10 dark:text-violet-200">
+          <p>מצב מנהל פעיל: הכניסות מהמכשיר הזה לא נספרות בסטטיסטיקה.</p>
+          <div className="mt-2 flex flex-wrap gap-2">
+            <Link to="/stats" className="btn-primary"><BarChart3 className="h-4 w-4" /> כניסה לסטטיסטיקה</Link>
+            <button type="button" className="btn-ghost text-xs" onClick={() => { setAdmin(false); setAdminState(false) }}>ביטול מצב מנהל</button>
+          </div>
+        </div>
       )}
 
       <section className="card border-s-4 border-amber-400 p-5" aria-labelledby="disc">

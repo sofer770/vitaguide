@@ -2,11 +2,11 @@
 // הודעת אופליין, הודעת עדכון גרסה, הבהרה רפואית קבועה ו-Footer.
 import { useEffect, useState, type ReactNode } from 'react'
 import { NavLink, Link, useLocation, useNavigate } from 'react-router-dom'
-import { Home, Search, LayoutGrid, GitCompareArrows, BookOpen, Heart, Info, Moon, Sun, ArrowRight, WifiOff, Download, Shuffle } from 'lucide-react'
+import { Home, Search, LayoutGrid, GitCompareArrows, BookOpen, Heart, Info, Moon, Sun, ArrowRight, WifiOff, Download, Shuffle, BarChart3 } from 'lucide-react'
 import { useApp } from '../store/AppContext'
 import Footer from './Footer'
 import UpdatePrompt from './UpdatePrompt'
-import { trackPage } from '../lib/analytics'
+import { trackPage, isAdmin } from '../lib/analytics'
 import { getItem, guides } from '../data'
 
 const NAV = [
@@ -92,6 +92,7 @@ function Sidebar() {
         ))}
       </nav>
       <div className="mt-auto space-y-1">
+        {isAdmin() && <NavLink to="/stats" className={({ isActive }) => `flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm ${isActive ? 'bg-violet-100 font-semibold text-violet-900 dark:bg-violet-400/15 dark:text-violet-200' : 'text-violet-700 hover:bg-violet-50 dark:text-violet-300 dark:hover:bg-white/5'}`}><BarChart3 className="h-4 w-4" /> סטטיסטיקה (מנהל)</NavLink>}
         <NavLink to="/install" className={({ isActive }) => `flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm ${isActive ? 'bg-navy-900/5 font-semibold dark:bg-white/10' : 'muted hover:bg-navy-900/5 dark:hover:bg-white/5'}`}><Download className="h-4 w-4" /> מדריך התקנה</NavLink>
         <NavLink to="/about" className={({ isActive }) => `flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm ${isActive ? 'bg-navy-900/5 font-semibold dark:bg-white/10' : 'muted hover:bg-navy-900/5 dark:hover:bg-white/5'}`}><Info className="h-4 w-4" /> אודות ומקורות</NavLink>
       </div>
