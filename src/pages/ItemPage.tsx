@@ -9,6 +9,7 @@ import { getItem, CATEGORY_META, SUB_META, NATURE_META, EVIDENCE_META } from '..
 import { useApp } from '../store/AppContext'
 import type { ChemicalForm, Combination, Nutrient } from '../types/nutrient'
 import { NutrientBadge, EvidenceBadge, FavoriteButton, CompareButton, EmptyState } from '../components/ui'
+import { useShowEvidence } from '../lib/prefs'
 import { DoseChart, FoodBars } from '../components/Charts'
 import { trackEvent } from '../lib/analytics'
 
@@ -83,7 +84,7 @@ function CombinationList({ list, tone }: { list: Combination[]; tone: 'good' | '
               {other ? <Link to={`/item/${other.id}`} className="underline decoration-dotted underline-offset-4 hover:text-teal-700 dark:hover:text-teal-300">{c.label}</Link> : c.label}
               {c.evidence && <EvidenceBadge level={c.evidence} />}
             </div>
-            <p className="mt-1 text-sm leading-relaxed text-navy-800/85 dark:text-slate-300">{c.note}</p>
+            {c.note && <p className="mt-1 text-sm leading-relaxed text-navy-800/85 dark:text-slate-300">{c.note}</p>}
           </li>
         )
       })}
@@ -95,6 +96,7 @@ export default function ItemPage() {
   const { id = '' } = useParams()
   const item = getItem(id)
   const { addRecent } = useApp()
+  const showEv = useShowEvidence()
   const [active, setActive] = useState('general')
   const [shared, setShared] = useState(false)
 
@@ -179,10 +181,10 @@ export default function ItemPage() {
       <Section id="general" title="מידע כללי" icon={Info}>
         <p className="text-lg font-medium leading-relaxed text-navy-900 dark:text-white">{item.summary}</p>
         <p className="mt-3 leading-relaxed text-navy-800/90 dark:text-slate-300">{item.description}</p>
-        <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-3">
+        <dl className={`mt-4 grid gap-3 text-sm ${showEv ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
           <div className="rounded-xl bg-navy-900/[.03] p-3 dark:bg-white/5"><dt className="muted">קטגוריה</dt><dd className="font-bold">{CATEGORY_META[item.category].label} · {SUB_META[item.sub]}</dd></div>
           <div className="rounded-xl bg-navy-900/[.03] p-3 dark:bg-white/5"><dt className="muted">סוג</dt><dd className="font-bold">{NATURE_META[item.nature]}</dd></div>
-          <div className="rounded-xl bg-navy-900/[.03] p-3 dark:bg-white/5"><dt className="muted">ראיות לשימוש כתוסף</dt><dd className="font-bold">{EVIDENCE_META[item.overallEvidence].label}</dd></div>
+          {showEv && <div className="rounded-xl bg-navy-900/[.03] p-3 dark:bg-white/5"><dt className="muted">ראיות לשימוש כתוסף</dt><dd className="font-bold">{EVIDENCE_META[item.overallEvidence].label}</dd></div>}
         </dl>
       </Section>
 
@@ -192,13 +194,13 @@ export default function ItemPage() {
         {item.processes.length > 0 && <Sub title="תהליכים ביולוגיים"><List items={item.processes} /></Sub>}
       </Section>
 
-      <Section id="uses" title="שימושים נפוצים ורמת ראיות" icon={Stethoscope}>
-        <p className="mb-3 text-sm muted">כל שימוש מדורג לפי עוצמת הראיות המדעיות. דירוג "לא מספקות" אינו אומר שאין השפעה, אלא שלא הוכחה במחקר איכותי.</p>
+      <Section id="uses" title={showEv ? 'שימושים נפוצים ורמת ראיות' : 'שימושים נפוצים'} icon={Stethoscope}>
+        {showEv && <p className="mb-3 text-sm muted">כל שימוש מדורג לפי עוצמת הראיות המדעיות. דירוג "לא מספקות" אינו אומר שאין השפעה, אלא שלא הוכחה במחקר איכותי.</p>}
         <ul className="space-y-2.5">
           {item.uses.map((u, i) => (
             <li key={i} className="rounded-xl p-3 ring-1 ring-navy-900/10 dark:ring-white/10">
               <div className="flex flex-wrap items-center justify-between gap-2"><span className="font-bold">{u.condition}</span><EvidenceBadge level={u.evidence} full /></div>
-              <p className="mt-1 text-sm leading-relaxed text-navy-800/85 dark:text-slate-300">{u.note}</p>
+              {u.note && <p className="mt-1 text-sm leading-relaxed text-navy-800/85 dark:text-slate-300">{u.note}</p>}
             </li>
           ))}
         </ul>

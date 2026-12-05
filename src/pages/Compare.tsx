@@ -6,6 +6,7 @@ import { items, getItem, SUB_META, NATURE_META } from '../data'
 import { useApp } from '../store/AppContext'
 import type { Nutrient } from '../types/nutrient'
 import { NutrientBadge, EvidenceBadge, PageHeader, EmptyState } from '../components/ui'
+import { useShowEvidence } from '../lib/prefs'
 import SearchBox from '../components/SearchBox'
 
 const PRESETS = [
@@ -23,7 +24,7 @@ const ul = (list: string[], n = 5) => (
   <ul className="space-y-1">{list.slice(0, n).map((t, i) => <li key={i} className="flex gap-1.5"><span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-teal-500" />{t}</li>)}</ul>
 )
 
-function keyDiffs(list: Nutrient[]): string[] {
+function keyDiffs(list: Nutrient[], showEv = false): string[] {
   const d: string[] = []
   const cats = new Set(list.map((i) => i.category))
   if (cats.size > 1) d.push(`הרכיבים שייכים לקטגוריות שונות: ${list.map((i) => `${i.nameHe} (${SUB_META[i.sub]})`).join(', ')}.`)
@@ -34,7 +35,7 @@ function keyDiffs(list: Nutrient[]): string[] {
   const water = list.filter((i) => i.sub === 'water-soluble').map((i) => i.nameHe)
   if (fat.length && water.length) d.push(`${fat.join(', ')} מסיס/ים בשומן (נאגר בגוף, יש לקחת עם ארוחה), ${water.join(', ')} מסיס/ים במים (עודף מופרש בשתן ברובו).`)
   const ev = [...list].sort((a, b) => ['strong', 'moderate', 'limited', 'insufficient'].indexOf(a.overallEvidence) - ['strong', 'moderate', 'limited', 'insufficient'].indexOf(b.overallEvidence))
-  if (ev[0].overallEvidence !== ev[ev.length - 1].overallEvidence) d.push(`רמת הראיות לשימוש כתוסף גבוהה יותר עבור ${ev[0].nameHe} מאשר עבור ${ev[ev.length - 1].nameHe}.`)
+  if (showEv && ev[0].overallEvidence !== ev[ev.length - 1].overallEvidence) d.push(`רמת הראיות לשימוש כתוסף גבוהה יותר עבור ${ev[0].nameHe} מאשר עבור ${ev[ev.length - 1].nameHe}.`)
   // שילובים מוגדרים ביניהם
   for (const a of list) for (const b of list) {
     if (a === b) continue
@@ -50,6 +51,7 @@ function keyDiffs(list: Nutrient[]): string[] {
 
 export default function Compare() {
   const { compare, setCompare } = useApp()
+  const showEv = useShowEvidence()
   const [params, setParams] = useSearchParams()
   const [q, setQ] = useState('')
 
@@ -65,9 +67,9 @@ export default function Compare() {
 
   const rows: { label: string; render: (i: Nutrient) => ReactNode }[] = [
     { label: 'סוג', render: (i) => <><div className="font-semibold">{SUB_META[i.sub]}</div><div className="text-xs muted">{NATURE_META[i.nature]}</div></> },
-    { label: 'ראיות כתוסף', render: (i) => <EvidenceBadge level={i.overallEvidence} full /> },
+    ...(showEv ? [{ label: 'ראיות כתוסף', render: (i: Nutrient) => <EvidenceBadge level={i.overallEvidence} full /> }] : []),
     { label: 'תפקידים עיקריים', render: (i) => ul(i.functions, 4) },
-    { label: 'יתרונות (שימושים מבוססים)', render: (i) => ul(i.uses.filter((u) => u.evidence === 'strong' || u.evidence === 'moderate').map((u) => u.condition).concat(i.uses.every((u) => u.evidence === 'limited' || u.evidence === 'insufficient') ? ['אין שימוש בעל ראיות חזקות/בינוניות'] : []), 5) },
+    showEv ? { label: 'יתרונות (שימושים מבוססים)', render: (i: Nutrient) => ul(i.uses.filter((u) => u.evidence === 'strong' || u.evidence === 'moderate').map((u) => u.condition).concat(i.uses.every((u) => u.evidence === 'limited' || u.evidence === 'insufficient') ? ['אין שימוש בעל ראיות חזקות/בינוניות'] : []), 5) } : { label: 'שימושים עיקריים', render: (i: Nutrient) => ul(i.uses.map((u) => u.condition), 5) },
     { label: 'סימני מחסור', render: (i) => ul(i.deficiency.signs, 4) },
     { label: 'עודף', render: (i) => ul(i.excess.signs, 3) },
     { label: 'מקורות מזון', render: (i) => (i.foods.length ? ul(i.foods.map((f) => `${f.food} – ${f.amount}`), 4) : <span className="muted">-</span>) },
@@ -132,7 +134,7 @@ export default function Compare() {
           </div>
           <section className="card mt-5 p-5" aria-labelledby="diffs">
             <h2 id="diffs" className="h-section mb-3">הבדלים ונקודות מפתח</h2>
-            {ul(keyDiffs(list), 20)}
+            {ul(keyDiffs(list, showEv), 20)}
           </section>
         </>
       )}

@@ -2,10 +2,11 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Info, Moon, Sun, Trash2, ShieldCheck, Database, RefreshCw, Download, BarChart3 } from 'lucide-react'
-import { items, guides, CONTENT_VERSION, EVIDENCE_META } from '../data'
+import { CONTENT_VERSION, EVIDENCE_META } from '../data'
 import { useApp } from '../store/AppContext'
 import { storage } from '../lib/storage'
 import { isAdmin, setAdmin } from '../lib/analytics'
+import { useShowEvidence, setShowEvidence } from '../lib/prefs'
 import { PageHeader, EvidenceBadge } from '../components/ui'
 import { DISCLAIMER } from '../components/Layout'
 import type { Evidence } from '../types/nutrient'
@@ -14,7 +15,7 @@ export default function About() {
   const { theme, toggleTheme, refresh } = useApp()
   const [cleared, setCleared] = useState(false)
   const [confirm, setConfirm] = useState(false)
-  const verified = items.filter((i) => i.status === 'verified').length
+  const showEv = useShowEvidence()
   // כניסת מנהל: 5 הקשות על "גרסת תוכן" פותחות את דף הסטטיסטיקה (והמכשיר עובר למצב מנהל שלא נספר)
   const nav = useNavigate()
   const [admin, setAdminState] = useState(isAdmin)
@@ -70,21 +71,27 @@ export default function About() {
       </section>
 
       <section className="card p-5" aria-labelledby="method">
-        <h2 id="method" className="mb-3 flex items-center gap-2 font-bold"><Database className="h-5 w-5 text-teal-600" /> מתודולוגיה ומקורות</h2>
-        <p className="leading-relaxed">המאגר כולל {items.length} רכיבים ו-{guides.length} מדריכים. {verified} פריטים מבוססים על ערכים רשמיים מלאים; פריטים המסומנים "מידע חלקי" חסרים בהם ערכים רשמיים (למשל אין RDA לבורון).</p>
+        <h2 id="method" className="mb-3 flex items-center gap-2 font-bold"><Database className="h-5 w-5 text-teal-600" /> הגישה שלנו</h2>
+        <p className="leading-relaxed">VitaGuide נכתב מתוך גישת הבריאות הטבעית ההוליסטית של המרכז לבריאות טבעית. האדם נתפס כשלם אחד: גוף, תזונה, אורח חיים ונפש. ויטמינים, מינרלים ותוספים הם כלי תמיכה בתוך התמונה הרחבה, ולא תחליף לה.</p>
+        <p className="mt-2 leading-relaxed">הגישה נשענת על עקרונות הבריאות הטבעית (ההיגיינה הטבעית), כפי שפיתח ד"ר הרברט שלטון והביא לישראל יצחק בן אורי: לגוף יכולת מובנית לרפא ולאזן את עצמו כשמספקים לו את התנאים הנכונים, כמו תזונה מתאימה, מנוחה ושינה, תנועה, אוויר צח, שמש ושקט נפשי. חוקי הטבע ופעולת הגוף הם נקודת המוצא, ותוסף הוא תמיכה זמנית ולא העיקר.</p>
         <ul className="mt-3 space-y-1.5 text-sm leading-relaxed">
-          <li>• ערכי צריכה (RDA/AI/UL): האקדמיות הלאומיות בארה"ב (NASEM) ו-NIH ODS, בהשוואה ל-EFSA האירופית ולמשרד הבריאות הישראלי.</li>
-          <li>• יעילות תוספים: סקירות Cochrane, מטא-אנליזות ומחקרים מבוקרים גדולים (למשל VITAL, AREDS2, REDUCE-IT), שזיהוי ה-PubMed שלהם נבדק.</li>
-          <li>• בטיחות צמחים ותוספים: NCCIH, LiverTox, ובמידת הצורך EFSA.</li>
-          <li>• כל טענה שיווקית או מסורתית שלא נבדקה במחקר איכותי מסומנת "ראיות לא מספקות" ולא מוצגת כעובדה.</li>
-          <li>• חלק מקישורי המקורות (NIH ODS, NCCIH, MedlinePlus, EFSA, משרד הבריאות) לא נבדקו אוטומטית בזמן הבנייה; הם מפנים לדפים הרשמיים הידועים, וכתובות עשויות להשתנות.</li>
+          <li>• אין תזונה אחת ואין תוסף אחד שמתאימים לכולם. מה שמתאים לאדם אחד, או למצב בריאותי מסוים בתקופה מסוימת, לא בהכרח מתאים לאחר.</li>
+          <li>• התוכן משלב את הידע של הרפואה הטבעית והמסורתית, את הניסיון הקליני בקליניקה, ואת ההבנה של תפקיד כל רכיב בגוף ושל האופן שבו הרכיבים משתלבים זה בזה.</li>
+          <li>• ערכי הצריכה והגבולות העליונים (RDA, AI, UL) מובאים לפי הגופים הרשמיים (NASEM, NIH ODS, EFSA ומשרד הבריאות), כדי לשמור על מינון בטוח.</li>
+          <li>• אזהרות בטיחות, אינטראקציות עם תרופות והתאמה להריון מופיעות תמיד, כי הן חשובות לכל מי שנוטל תוספים.</li>
+          <li>• האפליקציה מיועדת ללימוד והעשרה. התאמה אישית נעשית בליווי מטפל, ונוטלי תרופות קבועות יתייעצו גם עם רופא או רוקח.</li>
         </ul>
-        <h3 className="mb-2 mt-4 text-sm font-bold">סולם רמות הראיות</h3>
-        <ul className="space-y-2">
-          {(Object.keys(EVIDENCE_META) as Evidence[]).map((e) => (
-            <li key={e} className="flex flex-wrap items-center gap-2 text-sm"><EvidenceBadge level={e} full /> <span className="muted">{EVIDENCE_META[e].desc}</span></li>
-          ))}
-        </ul>
+        <label className="mt-4 flex cursor-pointer items-center gap-3 rounded-xl bg-navy-900/[.03] p-3 text-sm dark:bg-white/5">
+          <input type="checkbox" className="h-5 w-5 accent-teal-600" checked={showEv} onChange={(e) => setShowEvidence(e.target.checked)} />
+          <span><b>הצגת דירוג מחקרי</b> (למעוניינים): מציג ליד כל שימוש ושילוב את רמת הראיות במחקר המדעי הקונבנציונלי.</span>
+        </label>
+        {showEv && (
+          <ul className="mt-3 space-y-2">
+            {(Object.keys(EVIDENCE_META) as Evidence[]).map((e) => (
+              <li key={e} className="flex flex-wrap items-center gap-2 text-sm"><EvidenceBadge level={e} full /> <span className="muted">{EVIDENCE_META[e].desc}</span></li>
+            ))}
+          </ul>
+        )}
       </section>
 
       <section className="card p-5 text-sm leading-relaxed" aria-labelledby="privacy">

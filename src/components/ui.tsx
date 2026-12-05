@@ -5,9 +5,12 @@ import { Heart, X, GitCompareArrows, Check } from 'lucide-react'
 import type { Evidence, Nutrient } from '../types/nutrient'
 import { CATEGORY_META, EVIDENCE_META, SUB_META } from '../data'
 import { useApp } from '../store/AppContext'
+import { useShowEvidence } from '../lib/prefs'
 
 export function EvidenceBadge({ level, full = false }: { level: Evidence; full?: boolean }) {
   const m = EVIDENCE_META[level]
+  const show = useShowEvidence()
+  if (!show) return null
   return (
     <span className={`chip ev-${level}`} title={m.desc}>
       <span className="flex gap-0.5" aria-hidden>

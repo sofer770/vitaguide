@@ -8,6 +8,7 @@ import { storage } from '../lib/storage'
 import type { Nutrient } from '../types/nutrient'
 import SearchBox from '../components/SearchBox'
 import { ItemCard, PageHeader, EmptyState } from '../components/ui'
+import { useShowEvidence } from '../lib/prefs'
 
 export const FILTERS: { id: string; label: string; test: (i: Nutrient) => boolean }[] = [
   { id: 'all', label: 'הכול', test: () => true },
@@ -26,6 +27,7 @@ export default function SearchPage() {
   const nav = useNavigate()
   const [q, setQ] = useState(params.get('q') ?? '')
   const filter = params.get('f') ?? 'all'
+  const showEv = useShowEvidence()
   const [history, setHistory] = useState<string[]>([])
 
   const urlQ = params.get('q') ?? ''
@@ -61,7 +63,7 @@ export default function SearchPage() {
 
       <div className="mt-4 flex items-center gap-2 overflow-x-auto pb-1" role="group" aria-label="סינון">
         <SlidersHorizontal className="h-4 w-4 shrink-0 muted" />
-        {FILTERS.map((x) => (
+        {FILTERS.filter((x) => showEv || (x.id !== 'strong' && x.id !== 'weak')).map((x) => (
           <button
             key={x.id}
             type="button"

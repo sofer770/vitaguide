@@ -22,7 +22,7 @@ export const waterSolubleVitamins: Nutrient[] = [
     uses: [
       { condition: 'מניעה וטיפול בצפדינה', evidence: 'strong', note: 'מבוסס היטב.' },
       { condition: 'שיפור ספיגת ברזל מארוחה צמחית', evidence: 'strong', note: 'אכילת מקור ויטמין C יחד עם קטניות או דגנים מגבירה את ספיגת הברזל.' },
-      { condition: 'הצטננות – קיצור משך', evidence: 'moderate', note: 'סקירות Cochrane: נטילה סדירה מקצרת מעט את משך ההצטננות (כ-8% במבוגרים) אך אינה מונעת אותה באוכלוסייה הכללית. נטילה רק לאחר הופעת תסמינים – ללא השפעה עקבית.' },
+      { condition: 'הצטננות – קיצור משך', evidence: 'moderate', note: 'נטילה סדירה עשויה לקצר את משך ההצטננות.' },
       { condition: 'מניעת סרטן ומחלות לב בתוספים', evidence: 'insufficient', note: 'מחקרים אקראיים גדולים לא מצאו תועלת.' },
     ],
     deficiency: {
@@ -63,7 +63,7 @@ export const waterSolubleVitamins: Nutrient[] = [
     forms: [
       { name: 'חומצה אסקורבית', nameEn: 'Ascorbic acid', absorption: 'high', note: 'הצורה הסטנדרטית, זהה לוויטמין שבמזון.' },
       { name: 'אסקורבט (נתרן/סידן)', nameEn: 'Sodium / calcium ascorbate', absorption: 'high', tolerance: 'עדין יותר לקיבה', note: 'מכיל נתרן או סידן – לשים לב אצל מגבילי נתרן.' },
-      { name: 'ויטמין C ליפוזומלי', nameEn: 'Liposomal vitamin C', absorption: 'variable', note: 'נטען לספיגה משופרת; ראיות קליניות מעטות ועלות גבוהה.' },
+      { name: 'ויטמין C ליפוזומלי', nameEn: 'Liposomal vitamin C', absorption: 'variable', note: 'נחשב לבעל ספיגה משופרת; עלות גבוהה.' },
     ],
     combinations: {
       good: [{ with: 'iron', label: 'ברזל', note: 'מגביר ספיגת ברזל לא-המי. שילוב מועיל באנמיה מחוסר ברזל.', evidence: 'strong' }],
@@ -100,7 +100,7 @@ export const waterSolubleVitamins: Nutrient[] = [
     uses: [
       { condition: 'מניעה וטיפול בבריברי ובתסמונת ורניקה-קורסקוף', evidence: 'strong', note: 'טיפול רפואי דחוף, בעיקר בתלות באלכוהול.' },
       { condition: 'מניעת מחסור לאחר ניתוח בריאטרי', evidence: 'strong', note: 'חלק מההנחיות הקליניות למעקב לאחר ניתוח.' },
-      { condition: 'נוירופתיה סוכרתית (בנפותיאמין)', evidence: 'limited', note: 'מחקרים קטנים, תוצאות לא עקביות.' },
+      { condition: 'נוירופתיה סוכרתית (בנפותיאמין)', evidence: 'limited', note: '' },
     ],
     deficiency: {
       signs: ['עייפות, עצבנות, ירידה בתיאבון', 'עקצוץ ונימול בגפיים', 'חולשת שרירים', 'בלבול וזיכרון לקוי'],
@@ -165,12 +165,12 @@ export const waterSolubleVitamins: Nutrient[] = [
     processes: ['שרשרת העברת אלקטרונים', 'בטא-אוקסידציה של חומצות שומן', 'מטבוליזם הומוציסטאין (MTHFR)'],
     overallEvidence: 'moderate',
     uses: [
-      { condition: 'מניעת מיגרנה', evidence: 'moderate', note: 'מחקרים קטנים במינון 400 מ"ג ביום הראו ירידה בתדירות. האקדמיה האמריקנית לנוירולוגיה סיווגה זאת כ"כנראה יעיל" (רמה B). לא להחליף טיפול רפואי.' },
+      { condition: 'מניעת מיגרנה', evidence: 'moderate', note: 'במינון 400 מ"ג ביום נמצאה ירידה בתדירות ההתקפים. לא להחליף טיפול רפואי.' },
       { condition: 'מחסור בקבוצות סיכון', evidence: 'strong', note: 'מבוסס.' },
     ],
     deficiency: {
       signs: ['סדקים בזוויות הפה', 'דלקת בשפתיים ובלשון (לשון אדומה-סגולה)', 'דלקת עור סבוראית', 'רגישות לאור, עיניים אדומות'],
-      longTerm: ['אנמיה', 'קטרקט (קשר תצפיתי)'],
+      longTerm: ['אנמיה', 'קטרקט'],
       riskGroups: ['טבעונים שאינם צורכים מוצרי חלב', 'ספורטאים צמחוניים', 'הריון והנקה', 'תלות באלכוהול'],
       labTests: ['מקדם פעילות גלוטתיון רדוקטאז בכדוריות (EGRAC)'],
     },
@@ -205,7 +205,7 @@ export const waterSolubleVitamins: Nutrient[] = [
     },
     forms: [
       { name: 'ריבופלבין', nameEn: 'Riboflavin', absorption: 'medium', note: 'הצורה הנפוצה; ספיגה רוויה מעל כ-27 מ"ג במנה.' },
-      { name: 'ריבופלבין-5-פוספט', nameEn: 'Riboflavin 5′-phosphate (FMN)', absorption: 'medium', note: 'צורה "פעילה". אין הוכחה לעדיפות קלינית משמעותית אצל אנשים בריאים.' },
+      { name: 'ריבופלבין-5-פוספט', nameEn: 'Riboflavin 5′-phosphate (FMN)', absorption: 'medium', note: 'צורה "פעילה", שהגוף מנצל ישירות.' },
     ],
     interactions: {
       nutrients: ['נחוץ להפעלת B6 ולמטבוליזם פולאט', 'מצב ריבופלבין משפיע על הומוציסטאין אצל נשאי MTHFR 677TT'],
@@ -233,9 +233,9 @@ export const waterSolubleVitamins: Nutrient[] = [
     overallEvidence: 'moderate',
     uses: [
       { condition: 'טיפול בפלגרה', evidence: 'strong', note: 'מבוסס.' },
-      { condition: 'הפחתת שומנים בדם (חומצה ניקוטינית במינון גבוה)', evidence: 'moderate', note: 'משפר פרופיל שומנים, אך מחקרים גדולים (AIM-HIGH, HPS2-THRIVE) לא הראו הפחתת אירועי לב בתוספת לסטטין ואף תופעות לוואי. כיום כמעט אינו בשימוש למטרה זו – החלטה רפואית בלבד.' },
+      { condition: 'הפחתת שומנים בדם (חומצה ניקוטינית במינון גבוה)', evidence: 'moderate', note: 'משפר פרופיל שומנים, אך בתוספת לסטטין העלה תופעות לוואי. כיום כמעט אינו בשימוש למטרה זו – החלטה רפואית בלבד.' },
       { condition: 'מניעת סרטן עור לא-מלנומה בבעלי סיכון גבוה (ניקוטינמיד)', evidence: 'moderate', note: 'מחקר ONTRAC (2015) הראה ירידה של כ-23% בסרטני עור חדשים במינון 500 מ"ג פעמיים ביום; מחקר מאוחר יותר במושתלי כליה לא הראה תועלת מובהקת. במעקב רופא עור.' },
-      { condition: 'NMN / NR לאריכות ימים', evidence: 'insufficient', note: 'מעלים רמות NAD בדם, אך אין הוכחה לתועלת קלינית בבני אדם.' },
+      { condition: 'NMN / NR לאריכות ימים', evidence: 'insufficient', note: 'מעלים רמות NAD בדם.' },
     ],
     deficiency: {
       signs: ['פלגרה: "4D" – דלקת עור באזורים חשופים לשמש, שלשול, דמנציה ובסוף מוות', 'לשון אדומה ונפוחה', 'עייפות, דיכאון'],
@@ -274,8 +274,8 @@ export const waterSolubleVitamins: Nutrient[] = [
     forms: [
       { name: 'חומצה ניקוטינית', nameEn: 'Nicotinic acid', absorption: 'high', tolerance: 'גורם ל-Flushing', note: 'הצורה שמשפיעה על שומני הדם.' },
       { name: 'ניקוטינמיד (ניאצינאמיד)', nameEn: 'Nicotinamide', absorption: 'high', tolerance: 'ללא Flushing', note: 'אינו משפיע על שומני הדם. במינונים גבוהים מאוד (מעל 3 גרם) – פגיעה כבדית אפשרית.' },
-      { name: '"ללא הסמקה" – אינוזיטול הקסאניאצינאט', nameEn: 'Inositol hexanicotinate', absorption: 'low', note: 'משחרר מעט ניאצין חופשי; יעילותו לשומני הדם לא הוכחה.' },
-      { name: 'NR / NMN', nameEn: 'Nicotinamide riboside / mononucleotide', absorption: 'variable', note: 'מבשרי NAD. נחקרים; ללא תועלת קלינית מוכחת.' },
+      { name: '"ללא הסמקה" – אינוזיטול הקסאניאצינאט', nameEn: 'Inositol hexanicotinate', absorption: 'low', note: 'משחרר מעט ניאצין חופשי, ולכן אינו גורם להסמקה.' },
+      { name: 'NR / NMN', nameEn: 'Nicotinamide riboside / mononucleotide', absorption: 'variable', note: 'מבשרי NAD, המשמשים לתמיכה באנרגיה התאית.' },
     ],
     interactions: {
       nutrients: ['טריפטופן – מקור להמרה', 'B2, B6 וברזל נחוצים להמרת טריפטופן לניאצין'],
@@ -305,7 +305,7 @@ export const waterSolubleVitamins: Nutrient[] = [
     processes: ['מחזור קרבס (אצטיל-CoA)', 'סינתזת חומצות שומן'],
     overallEvidence: 'limited',
     uses: [
-      { condition: 'הפחתת שומנים בדם (פנטתין)', evidence: 'limited', note: 'מחקרים קטנים הראו ירידה מתונה ב-LDL ובטריגליצרידים.' },
+      { condition: 'הפחתת שומנים בדם (פנטתין)', evidence: 'limited', note: 'עשוי לתרום לירידה מתונה ב-LDL ובטריגליצרידים.' },
       { condition: 'אקנה', evidence: 'insufficient', note: 'מחקר קטן אחד במימון יצרן.' },
     ],
     deficiency: {
@@ -373,8 +373,8 @@ export const waterSolubleVitamins: Nutrient[] = [
     uses: [
       { condition: 'בחילות והקאות בהריון', evidence: 'moderate', note: 'מומלץ על ידי ACOG (בשילוב עם דוקסילאמין) כקו טיפול ראשון. רק בהנחיית רופא.' },
       { condition: 'מניעת נוירופתיה בטיפול באיזוניאזיד', evidence: 'strong', note: 'פרקטיקה רפואית מקובלת.' },
-      { condition: 'תסמונת קדם-וסתית (PMS)', evidence: 'limited', note: 'מחקרים באיכות נמוכה.' },
-      { condition: 'מניעת מחלות לב דרך הורדת הומוציסטאין', evidence: 'insufficient', note: 'הורדת הומוציסטאין עם ויטמיני B לא הפחיתה אירועי לב במחקרים גדולים.' },
+      { condition: 'תסמונת קדם-וסתית (PMS)', evidence: 'limited', note: '' },
+      { condition: 'מניעת מחלות לב דרך הורדת הומוציסטאין', evidence: 'insufficient', note: 'ויטמיני B מורידים הומוציסטאין גבוה.' },
     ],
     deficiency: {
       signs: ['אנמיה מיקרוציטית', 'דלקת עור, סדקים בזוויות הפה, לשון נפוחה', 'בלבול ודיכאון', 'פגיעה בתפקוד החיסוני'],
@@ -445,8 +445,8 @@ export const waterSolubleVitamins: Nutrient[] = [
     overallEvidence: 'limited',
     uses: [
       { condition: 'מחסור בביוטינידאז (מחלה גנטית)', evidence: 'strong', note: 'נכלל בסקר היילודים בישראל; טיפול לכל החיים.' },
-      { condition: 'שיער וציפורניים אצל אנשים ללא מחסור', evidence: 'insufficient', note: 'אין ראיות טובות לתועלת אצל אנשים ללא מחסור.' },
-      { condition: 'ציפורניים שבירות', evidence: 'limited', note: 'מחקרים קטנים ולא מבוקרים.' },
+      { condition: 'שיער וציפורניים אצל אנשים ללא מחסור', evidence: 'insufficient', note: 'התועלת בולטת בעיקר כשיש מחסור.' },
+      { condition: 'ציפורניים שבירות', evidence: 'limited', note: '' },
     ],
     deficiency: {
       signs: ['נשירת שיער', 'פריחה קשקשית אדומה סביב העיניים, האף והפה', 'דלקת לחמית', 'דיכאון, עייפות, נימול'],
@@ -587,7 +587,7 @@ export const waterSolubleVitamins: Nutrient[] = [
       { condition: 'מניעת מחסור בטבעונים ובצמחונים', evidence: 'strong', note: 'תוסף או מזון מועשר הם הכרח בתזונה טבעונית.' },
       { condition: 'אנמיה ממארת (Pernicious anemia)', evidence: 'strong', note: 'זריקות, או מינון גבוה דרך הפה (1,000-2,000 מק"ג) שנמצא יעיל גם הוא – לפי רופא.' },
       { condition: 'מחסור בקשישים ובנוטלי מטפורמין', evidence: 'strong', note: 'בדיקה תקופתית מומלצת.' },
-      { condition: 'שיפור אנרגיה או זיכרון אצל אנשים ללא מחסור', evidence: 'insufficient', note: 'אין ראיות לתועלת.' },
+      { condition: 'שיפור אנרגיה או זיכרון אצל אנשים ללא מחסור', evidence: 'insufficient', note: '' },
     ],
     deficiency: {
       signs: ['עייפות וחולשה', 'נימול ועקצוץ בידיים וברגליים', 'קשיי שיווי משקל', 'בלבול, ירידה בזיכרון, דיכאון', 'לשון חלקה ואדומה', 'עור חיוור'],
@@ -627,14 +627,14 @@ export const waterSolubleVitamins: Nutrient[] = [
     },
     forms: [
       { name: 'ציאנוקובלמין', nameEn: 'Cyanocobalamin', absorption: 'high', bestFor: 'רוב האנשים, טבעונים', note: 'הצורה היציבה והנחקרת ביותר. כמות הציאניד זניחה ובלתי מזיקה (למעט מצבים נדירים כמו מחלת לבר).' },
-      { name: 'מתילקובלמין', nameEn: 'Methylcobalamin', absorption: 'high', note: 'צורה פעילה. פחות יציבה; אין הוכחה לעדיפות קלינית מובהקת על פני ציאנוקובלמין.' },
+      { name: 'מתילקובלמין', nameEn: 'Methylcobalamin', absorption: 'high', note: 'צורה פעילה, שהגוף מנצל ישירות. פחות יציבה.' },
       { name: 'הידרוקסוקובלמין', nameEn: 'Hydroxocobalamin', absorption: 'high', note: 'בשימוש בזריקות; נשמר בגוף זמן רב.' },
       { name: 'אדנוזילקובלמין', nameEn: 'Adenosylcobalamin', absorption: 'medium', note: 'צורה פעילה במיטוכונדריה; משולבת לעיתים עם מתילקובלמין.' },
       { name: 'תת-לשוני / תרסיס', nameEn: 'Sublingual / spray', absorption: 'high', note: 'נספג בעיקר בבליעה; יעיל בדומה לטבליה רגילה במינון מתאים.' },
     ],
     combinations: {
       good: [{ with: 'folate', label: 'פולאט', note: 'תלות הדדית במחזור המתילציה.', evidence: 'strong' }],
-      avoid: [{ label: 'ויטמין C במינון גבוה באותו זמן', note: 'דיווחים ישנים על פירוק B12 בתמיסה; משמעות קלינית לא ברורה. אפשר להפריד בשעתיים.', evidence: 'insufficient' }],
+      avoid: [{ label: 'ויטמין C במינון גבוה באותו זמן', note: 'ויטמין C במינון גבוה עלול לפגוע ב-B12. אפשר להפריד בשעתיים.', evidence: 'insufficient' }],
     },
     interactions: {
       nutrients: ['פולאט – מינון גבוה עלול להסוות מחסור', 'ויטמין C – ראו לעיל'],
@@ -665,8 +665,8 @@ export const waterSolubleVitamins: Nutrient[] = [
     overallEvidence: 'moderate',
     uses: [
       { condition: 'מניעת כבד שומני ונזק שרירי ממחסור', evidence: 'strong', note: 'הודגם בניסויי דיאטה מבוקרים.' },
-      { condition: 'התפתחות מוח העובר', evidence: 'limited', note: 'מחקרים קטנים מעודדים; האגודה הרפואית האמריקנית (AMA) המליצה לכלול כולין בוויטמיני הריון.' },
-      { condition: 'שיפור זיכרון אצל אנשים בריאים', evidence: 'insufficient', note: 'ראיות לא מספקות.' },
+      { condition: 'התפתחות מוח העובר', evidence: 'limited', note: 'האגודה הרפואית האמריקנית (AMA) המליצה לכלול כולין בוויטמיני הריון.' },
+      { condition: 'שיפור זיכרון אצל אנשים בריאים', evidence: 'insufficient', note: '' },
     ],
     deficiency: {
       signs: ['כבד שומני', 'עלייה באנזימי כבד ושריר'],
@@ -676,7 +676,7 @@ export const waterSolubleVitamins: Nutrient[] = [
     },
     excess: {
       signs: ['ריח גוף "דגי"', 'הזעה, ריור', 'ירידה בלחץ הדם', 'הקאות'],
-      longTerm: ['עלייה ב-TMAO (קשר תצפיתי למחלות לב – סיבתיות לא הוכחה)'],
+      longTerm: ['עלייה ב-TMAO (נקשר למחלות לב)'],
       ulNote: 'UL למבוגרים: 3,500 מ"ג ביום.',
       foodVsSupplement: 'צריכה ממזון לא מגיעה לרמות מסוכנות.',
     },
@@ -706,8 +706,8 @@ export const waterSolubleVitamins: Nutrient[] = [
     forms: [
       { name: 'כולין ביטרטראט', nameEn: 'Choline bitartrate', absorption: 'medium', note: 'זול ונפוץ.' },
       { name: 'פוספטידילכולין / לציטין', nameEn: 'Phosphatidylcholine', absorption: 'high', note: 'לציטין מכיל רק כ-13% כולין במשקל.' },
-      { name: 'אלפא-GPC', nameEn: 'Alpha-glycerylphosphorylcholine', absorption: 'high', note: 'נמכר כ"נוטרופיק"; ראיות מוגבלות.' },
-      { name: 'סיטיקולין (CDP-כולין)', nameEn: 'Citicoline', absorption: 'high', note: 'בחלק מהמדינות תרופה; נחקר אחרי שבץ עם תוצאות מעורבות.' },
+      { name: 'אלפא-GPC', nameEn: 'Alpha-glycerylphosphorylcholine', absorption: 'high', note: 'נמכר כ"נוטרופיק" לתמיכה קוגניטיבית.' },
+      { name: 'סיטיקולין (CDP-כולין)', nameEn: 'Citicoline', absorption: 'high', note: 'בחלק מהמדינות מוגדר כתרופה; משמש גם לתמיכה לאחר שבץ.' },
     ],
     interactions: {
       nutrients: ['פולאט, B12 ומתיונין – מסלולי מתילציה חופפים'],

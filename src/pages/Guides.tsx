@@ -6,6 +6,7 @@ const ICONS: Record<string, typeof BookOpen> = { BookOpen, ShieldCheck, Droplets
 import { guides, getItem } from '../data'
 import { PageHeader, EmptyState, ItemCard } from '../components/ui'
 import { SourceRow } from './ItemPage'
+import { useShowEvidence } from '../lib/prefs'
 
 function GuideIcon({ name, className }: { name: string; className?: string }) {
   const I = ICONS[name] ?? BookOpen
@@ -35,6 +36,7 @@ export function GuidesList() {
 
 export function GuidePage({ fixedId }: { fixedId?: string } = {}) {
   const params = useParams()
+  const showEv = useShowEvidence()
   const id = fixedId ?? params.id
   const g = guides.find((x) => x.id === id)
   if (!g) return <EmptyState icon={<BookOpen className="h-7 w-7" />} title="המדריך לא נמצא" text="ייתכן שהקישור שגוי." action={<Link to="/guides" className="btn-primary mt-2">לכל המדריכים</Link>} />
@@ -70,8 +72,8 @@ export function GuidePage({ fixedId }: { fixedId?: string } = {}) {
             {s.table && (
               <div className="mt-4 overflow-x-auto">
                 <table className="table-clean">
-                  <thead><tr>{s.table.head.map((h) => <th key={h}>{h}</th>)}</tr></thead>
-                  <tbody>{s.table.rows.map((r, j) => <tr key={j}>{r.map((c, k) => <td key={k} className={k === 0 ? 'font-semibold' : ''}>{c}</td>)}</tr>)}</tbody>
+                  <thead><tr>{s.table.head.map((h) => (showEv || h !== 'ראיות') && <th key={h}>{h}</th>)}</tr></thead>
+                  <tbody>{s.table.rows.map((r, j) => <tr key={j}>{r.map((c, k) => (showEv || s.table!.head[k] !== 'ראיות') && <td key={k} className={k === 0 ? 'font-semibold' : ''}>{c}</td>)}</tr>)}</tbody>
                 </table>
               </div>
             )}

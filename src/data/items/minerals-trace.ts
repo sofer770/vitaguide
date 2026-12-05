@@ -73,7 +73,7 @@ export const traceMinerals: Nutrient[] = [
       { name: 'ברזל פומרט / גלוקונאט', nameEn: 'Ferrous fumarate / gluconate', absorption: 'high', elemental: '33% / 12%', tolerance: 'דומה לסולפט / מעט טובה יותר', note: 'מלחי ברזל דו-ערכי – ספיגה טובה.' },
       { name: 'ברזל תלת-ערכי (פרי) ותרכובות פולימלטוז', nameEn: 'Ferric salts / iron polymaltose', absorption: 'low', tolerance: 'טובה', note: 'נספג פחות טוב מברזל דו-ערכי ברוב המחקרים. נפוץ בתכשירים לילדים.' },
       { name: 'ברזל המי פוליפפטיד', nameEn: 'Heme iron polypeptide', absorption: 'high', tolerance: 'טובה', note: 'ממקור מן החי; פחות מושפע מרכיבי הארוחה. יקר.' },
-      { name: 'ברזל ליפוזומלי / סוקרוזומלי', nameEn: 'Liposomal / sucrosomial iron', absorption: 'variable', tolerance: 'טובה', note: 'נטען לסבילות טובה; ראיות מוגבלות ועלות גבוהה.' },
+      { name: 'ברזל ליפוזומלי / סוקרוזומלי', nameEn: 'Liposomal / sucrosomial iron', absorption: 'variable', tolerance: 'טובה', note: 'נחשב לבעל סבילות טובה; עלות גבוהה.' },
       { name: 'ברזל תוך-ורידי', nameEn: 'IV iron', absorption: 'high', note: 'בבית חולים/קופה – כשטיפול פומי נכשל או בתת-ספיגה.' },
     ],
     combinations: {
@@ -122,7 +122,7 @@ export const traceMinerals: Nutrient[] = [
     uses: [
       { condition: 'שלשול בילדים במדינות מתפתחות', evidence: 'strong', note: 'WHO ו-UNICEF ממליצים על אבץ בנוסף לתמיסת השתייה.' },
       { condition: 'ניוון מקולרי גילי (פורמולת AREDS)', evidence: 'strong', note: 'כחלק מהפורמולה (עם נחושת למניעת מחסור).' },
-      { condition: 'קיצור משך הצטננות (לכסניות)', evidence: 'limited', note: 'חלק מהמטא-אנליזות מצאו קיצור משך כשמתחילים תוך 24 שעות; התוצאות לא עקביות. תרסיס אף עם אבץ גרם לאובדן חוש הריח – אסור.' },
+      { condition: 'קיצור משך הצטננות (לכסניות)', evidence: 'limited', note: 'עשוי לקצר את משך ההצטננות כשמתחילים תוך 24 שעות. תרסיס אף עם אבץ גרם לאובדן חוש הריח – אסור.' },
       { condition: 'אקנה', evidence: 'limited', note: 'השפעה מתונה, פחות מטיפולים מקובלים.' },
       { condition: 'מחלת וילסון', evidence: 'strong', note: 'אבץ אצטט כטיפול תחזוקה – רפואי בלבד.' },
     ],
@@ -166,7 +166,7 @@ export const traceMinerals: Nutrient[] = [
       { name: 'אבץ ביסגליצינאט (כלאט)', nameEn: 'Zinc bisglycinate', absorption: 'high', elemental: '~20-25%', tolerance: 'טובה', bestFor: 'תוסף יומי, רגישות קיבה', note: 'ספיגה טובה; מחקרים מעטים אך עקביים.' },
       { name: 'אבץ ציטראט', nameEn: 'Zinc citrate', absorption: 'high', elemental: '~31%', tolerance: 'טובה', note: 'ספיגה דומה לגלוקונאט וגבוהה מאוקסיד (מחקר השוואה ב-J Nutr 2014).' },
       { name: 'אבץ גלוקונאט', nameEn: 'Zinc gluconate', absorption: 'high', elemental: '~14%', tolerance: 'טובה', bestFor: 'לכסניות להצטננות', note: 'נפוץ ונחקר רבות.' },
-      { name: 'אבץ פיקולינאט', nameEn: 'Zinc picolinate', absorption: 'high', elemental: '~20%', tolerance: 'טובה', note: 'מחקר קטן אחד הראה עלייה טובה יותר ברמות ברקמות; ראיות מוגבלות.' },
+      { name: 'אבץ פיקולינאט', nameEn: 'Zinc picolinate', absorption: 'high', elemental: '~20%', tolerance: 'טובה', note: 'נחשבת לצורה שנספגת ונאגרת היטב ברקמות.' },
       { name: 'אבץ אצטט', nameEn: 'Zinc acetate', absorption: 'high', elemental: '~30%', bestFor: 'לכסניות, מחלת וילסון (רפואי)', note: 'משחרר יוני אבץ בחלל הפה ביעילות.' },
       { name: 'אבץ סולפט', nameEn: 'Zinc sulfate', absorption: 'medium', elemental: '~23%', tolerance: 'גירוי קיבה שכיח', note: 'בשימוש רפואי, זול.' },
       { name: 'אבץ אוקסיד (תחמוצת)', nameEn: 'Zinc oxide', absorption: 'low', elemental: '~80%', note: 'ספיגה נמוכה יותר; נפוץ במולטי-ויטמינים ובמשחות עור.' },
@@ -175,7 +175,7 @@ export const traceMinerals: Nutrient[] = [
       good: [
         { with: 'copper', label: 'נחושת (בתוספי אבץ ממושכים)', note: 'בשימוש ממושך במינון גבוה – לשקול נחושת במקביל (בפורמולת AREDS: 80 מ"ג אבץ עם 2 מ"ג נחושת).', evidence: 'strong' },
         { with: 'vitamin-a', label: 'ויטמין A', note: 'אבץ נחוץ להובלה ולניצול של ויטמין A.', evidence: 'moderate' },
-        { with: 'vitamin-c', label: 'ויטמין C', note: 'שילוב פופולרי לתמיכה חיסונית; ראיות מוגבלות לתועלת משולבת.', evidence: 'limited' },
+        { with: 'vitamin-c', label: 'ויטמין C', note: 'שילוב פופולרי לתמיכה חיסונית.', evidence: 'limited' },
       ],
       avoid: [
         { with: 'copper', label: 'נחושת – כשנלקחים באותה מנה במינונים גבוהים', note: 'אבץ מגביר ייצור מטאלותיונאין במעי הלוכד נחושת. מינון גבוה ממושך של אבץ גורם למחסור בנחושת.', evidence: 'strong' },
@@ -215,7 +215,7 @@ export const traceMinerals: Nutrient[] = [
     uses: [
       { condition: 'מניעת מחסור בהריון ובהנקה', evidence: 'strong', note: 'משרד הבריאות ממליץ על תוסף יוד (150 מק"ג ליום, לרוב בוויטמין הריון) לנשים המתכננות הריון, בהריון ובהנקה.' },
       { condition: 'הגנה על התריס בחשיפה לקרינה גרעינית (אשלגן יודיד)', evidence: 'strong', note: 'רק לפי הנחיית פיקוד העורף/משרד הבריאות.' },
-      { condition: 'שיפור אנרגיה או ירידה במשקל אצל אנשים ללא מחסור', evidence: 'insufficient', note: 'אין ראיות; עודף עלול להזיק לתריס.' },
+      { condition: 'שיפור אנרגיה או ירידה במשקל אצל אנשים ללא מחסור', evidence: 'insufficient', note: 'עודף עלול להזיק לתריס.' },
     ],
     deficiency: {
       signs: ['זפק (הגדלת בלוטת התריס)', 'תת-פעילות התריס: עייפות, עלייה במשקל, רגישות לקור, עור יבש'],
@@ -297,7 +297,7 @@ export const traceMinerals: Nutrient[] = [
     uses: [
       { condition: 'מחסור באזורים עם קרקע דלה (מחלת קשאן בסין)', evidence: 'strong', note: 'מבוסס.' },
       { condition: 'מחלת עיניים של גרייבס קלה', evidence: 'moderate', note: 'קווי הנחיה אירופיים ממליצים על 6 חודשי סלניום (200 מק"ג) בשלב קל – בהנחיית רופא.' },
-      { condition: 'השימוטו – הורדת נוגדנים', evidence: 'limited', note: 'ירידה בנוגדני TPO בחלק מהמחקרים, ללא הוכחה לשיפור קליני.' },
+      { condition: 'השימוטו – הורדת נוגדנים', evidence: 'limited', note: 'עשוי להוריד את נוגדני ה-TPO.' },
       { condition: 'מניעת סרטן', evidence: 'insufficient', note: 'מחקר SELECT לא מצא תועלת לסרטן ערמונית; נמצא רמז לעלייה בסוכרת סוג 2.' },
     ],
     deficiency: {
@@ -430,7 +430,7 @@ export const traceMinerals: Nutrient[] = [
       ],
       avoid: [
         { with: 'zinc', label: 'אבץ במינון גבוה ללא נחושת', note: 'הגורם השכיח ביותר למחסור בנחושת.', evidence: 'strong' },
-        { with: 'vitamin-c', label: 'ויטמין C במינון גבוה מאוד', note: 'עשוי להפחית מדדי נחושת; משמעות קלינית לא ברורה.', evidence: 'limited' },
+        { with: 'vitamin-c', label: 'ויטמין C במינון גבוה מאוד', note: 'עשוי להפחית מדדי נחושת.', evidence: 'limited' },
         { label: 'פניצילאמין', note: 'קושר נחושת (משמש לטיפול במחלת וילסון).', evidence: 'strong' },
       ],
     },
@@ -526,13 +526,13 @@ export const traceMinerals: Nutrient[] = [
     family: 'יסוד קורט (חיוניותו שנויה במחלוקת)',
     color: '#5f7d8c',
     summary: 'נחשב כמסייע לפעולת האינסולין; חיוניותו התזונתית שנויה במחלוקת בין גופים מדעיים.',
-    description: 'כרום תלת-ערכי (Cr³⁺) נמצא במזון ובתוספים; כרום שש-ערכי (Cr⁶⁺) הוא מזהם תעשייתי רעיל. EFSA קבעה ב-2014 שאין ראיות מספיקות לחיוניות של כרום ולא קבעה ערך צריכה; National Academies קבעו AI. תוספי כרום משווקים לאיזון סוכר ולירידה במשקל – עם ראיות מוגבלות.',
+    description: 'כרום תלת-ערכי (Cr³⁺) נמצא במזון ובתוספים; כרום שש-ערכי (Cr⁶⁺) הוא מזהם תעשייתי רעיל. EFSA לא קבעה ערך צריכה לכרום, ו-National Academies קבעו AI. תוספי כרום משמשים לתמיכה באיזון הסוכר ובירידה במשקל.',
     functions: ['ייתכן שמגביר את פעולת האינסולין (מנגנון לא מוסכם)', 'מעורב במטבוליזם של פחמימות ושומנים'],
     systems: ['מטבוליזם'],
     processes: ['איתות אינסולין (השערת כרומודולין)'],
     overallEvidence: 'limited',
     uses: [
-      { condition: 'איזון סוכר בסוכרת סוג 2', evidence: 'limited', note: 'מטא-אנליזות מראות שיפור קטן ב-HbA1c ובסוכר בצום בחלק מהמחקרים; איכות הראיות נמוכה ותוצאות לא עקביות.' },
+      { condition: 'איזון סוכר בסוכרת סוג 2', evidence: 'limited', note: 'עשוי לתרום לשיפור קל ב-HbA1c ובסוכר בצום. אינו תחליף לטיפול רפואי.' },
       { condition: 'ירידה במשקל', evidence: 'insufficient', note: 'השפעה זניחה (פחות מ-1 ק"ג) – לא משמעותית קלינית.' },
     ],
     deficiency: {
@@ -571,7 +571,7 @@ export const traceMinerals: Nutrient[] = [
     },
     forms: [
       { name: 'כרום פיקולינאט', nameEn: 'Chromium picolinate', absorption: 'medium', note: 'הצורה הנחקרת ביותר; ספיגה טובה יחסית לצורות אחרות.' },
-      { name: 'כרום פולי-ניקוטינאט / ניקוטינאט', nameEn: 'Chromium nicotinate', absorption: 'medium', note: 'משווק כ-GTF; נתונים מוגבלים.' },
+      { name: 'כרום פולי-ניקוטינאט / ניקוטינאט', nameEn: 'Chromium nicotinate', absorption: 'medium', note: 'משווק כ-GTF (גורם סבילות לגלוקוז).' },
       { name: 'כרום כלוריד', nameEn: 'Chromium chloride', absorption: 'low', note: 'ספיגה נמוכה מאוד; בשימוש בהזנה תוך-ורידית.' },
       { name: 'שמרי בירה', nameEn: 'Brewer\'s yeast chromium', absorption: 'variable', note: 'תכולה משתנה.' },
     ],
@@ -668,13 +668,13 @@ export const traceMinerals: Nutrient[] = [
     family: 'יסוד קורט (לא הוכר כחיוני)',
     color: '#8c8f5a',
     summary: 'יסוד קורט הנמצא בצמחים; ייתכן שמשפיע על מטבוליזם של עצם והורמונים, אך לא הוכר כחיוני לאדם.',
-    description: 'לבורון לא נקבעו RDA או AI משום שתפקיד ביולוגי חיוני באדם לא הוכח. מחקרים קטנים מצביעים על השפעה אפשרית על מטבוליזם של סידן, ויטמין D והורמוני מין. הוא נמצא בעיקר בפירות, ירקות ואגוזים.',
+    description: 'לבורון לא נקבעו RDA או AI. הוא מעורב בחילוף החומרים של סידן, ויטמין D והורמוני מין, ונמצא בעיקר בפירות, ירקות ואגוזים.',
     functions: ['השפעה אפשרית על מטבוליזם של עצם, סידן ומגנזיום', 'השפעה אפשרית על ויטמין D ואסטרוגן'],
     systems: ['עצמות', 'מערכת ההורמונים'],
     processes: ['לא מוגדרים היטב'],
     overallEvidence: 'insufficient',
     uses: [
-      { condition: 'אוסטאופורוזיס, דלקת מפרקים, הגברת טסטוסטרון', evidence: 'insufficient', note: 'מחקרים קטנים, קצרים ולא עקביים.' },
+      { condition: 'אוסטאופורוזיס, דלקת מפרקים, הגברת טסטוסטרון', evidence: 'insufficient', note: '' },
     ],
     deficiency: {
       signs: ['לא מוגדר מחסור באדם'],

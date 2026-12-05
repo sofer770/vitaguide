@@ -22,7 +22,7 @@ export const extraCombinations: Record<string, { good: Combination[]; avoid: Com
   'vitamin-d': {
     good: [
       { label: 'ארוחה שמכילה שומן', note: 'ויטמין D נספג טוב יותר כשהוא נלקח עם הארוחה העיקרית של היום, שמכילה שומן.', evidence: 'moderate' },
-      { with: 'vitamin-k', label: 'ויטמין K2', note: 'שילוב משלים: ויטמין D מגביר את ספיגת הסידן מהמעי ואת ייצור החלבונים אוסטאוקלצין ו-MGP. ויטמין K2 מפעיל את החלבונים האלה, וכך עוזר לכוון את הסידן אל העצם ולמנוע את שקיעתו בעורקים. המנגנון מבוסס; מחקרים קליניים על שברים והסתיידות עדיין לא חד-משמעיים. נוטלי קומדין (וורפרין) – רק בתיאום עם הרופא.', evidence: 'limited' },
+      { with: 'vitamin-k', label: 'ויטמין K2', note: 'שילוב משלים: ויטמין D מגביר את ספיגת הסידן מהמעי ואת ייצור החלבונים אוסטאוקלצין ו-MGP. ויטמין K2 מפעיל את החלבונים האלה, וכך עוזר לכוון את הסידן אל העצם ולמנוע את שקיעתו בעורקים. נוטלי קומדין (וורפרין) – רק בתיאום עם הרופא.', evidence: 'limited' },
     ],
     avoid: [
       { label: 'אורליסטט וכולסטיראמין', note: 'מפחיתים ספיגת ויטמין D. מפרידים לפחות שעתיים.', evidence: 'moderate' },
@@ -31,8 +31,8 @@ export const extraCombinations: Record<string, { good: Combination[]; avoid: Com
   'vitamin-e': {
     good: [
       { label: 'ארוחה שמכילה שומן', note: 'בלי שומן בארוחה, ספיגת ויטמין E מתוסף נמוכה מאוד.', evidence: 'strong' },
-      { with: 'vitamin-c', label: 'ויטמין C', note: 'ויטמין C "ממחזר" את ויטמין E אחרי שנוטרל ע"י רדיקל חופשי, ומחזיר אותו לפעילות. מנגנון מבוסס; תועלת קלינית של השילוב לא הוכחה.', evidence: 'limited' },
-      { with: 'selenium', label: 'סלניום', note: 'שתי מערכות נוגדות חמצון משלימות (סלניום פועל דרך האנזים גלוטתיון פרוקסידאז). מנגנון מבוסס; תועלת קלינית של התוסף המשולב לא הוכחה.', evidence: 'limited' },
+      { with: 'vitamin-c', label: 'ויטמין C', note: 'ויטמין C "ממחזר" את ויטמין E אחרי שנוטרל ע"י רדיקל חופשי, ומחזיר אותו לפעילות.', evidence: 'limited' },
+      { with: 'selenium', label: 'סלניום', note: 'שתי מערכות נוגדות חמצון משלימות (סלניום פועל דרך האנזים גלוטתיון פרוקסידאז).', evidence: 'limited' },
     ],
     avoid: [
       { with: 'vitamin-k', label: 'ויטמין K', note: 'ויטמין E במינון גבוה (מעל כ-400 IU) עלול להפריע לפעולת ויטמין K ולהגביר נטייה לדימום, בעיקר במחסור בוויטמין K או עם נוגדי קרישה.', evidence: 'moderate' },
@@ -52,11 +52,11 @@ export const extraCombinations: Record<string, { good: Combination[]; avoid: Com
   },
   'vitamin-c': {
     good: [
-      { with: 'vitamin-e', label: 'ויטמין E', note: 'ויטמין C מחזיר את ויטמין E לפעילות נוגדת חמצון. מנגנון מבוסס, תועלת קלינית לא הוכחה.', evidence: 'limited' },
+      { with: 'vitamin-e', label: 'ויטמין E', note: 'ויטמין C מחזיר את ויטמין E לפעילות נוגדת חמצון.', evidence: 'limited' },
       { with: 'collagen', label: 'קולגן', note: 'ויטמין C הוא קו-פקטור הכרחי לבניית קולגן בגוף. מספיקה צריכה תקינה ממזון או מתוסף.', evidence: 'strong' },
     ],
     avoid: [
-      { with: 'vitamin-b12', label: 'ויטמין B12', note: 'מחקר מעבדה ישן הראה פירוק B12 ע"י מינון גבוה של ויטמין C; ממצאים מאוחרים יותר סותרים. כזהירות אפשר להפריד בשעתיים.', evidence: 'limited' },
+      { with: 'vitamin-b12', label: 'ויטמין B12', note: 'מינון גבוה של ויטמין C עלול לפגוע ב-B12. כזהירות אפשר להפריד בשעתיים.', evidence: 'limited' },
       { label: 'נוגדי חומצה המכילים אלומיניום', note: 'ויטמין C מגביר את ספיגת האלומיניום. מפרידים 2-4 שעות, בעיקר בבעיה כלייתית.', evidence: 'moderate' },
       { label: 'היסטוריה של אבני כליה (אוקסלט)', note: 'מינונים של 1,000 מ"ג ומעלה ביום מגבירים הפרשת אוקסלט ונקשרו לסיכון מוגבר לאבנים בגברים.', evidence: 'moderate' },
     ],
@@ -86,7 +86,7 @@ export const extraCombinations: Record<string, { good: Combination[]; avoid: Com
       { with: 'vitamin-b6', label: 'ויטמין B6 ו-B2', note: 'הגוף מייצר ניאצין מטריפטופן בעזרת B6 ו-B2. מחסור בהם מפחית את הייצור העצמי.', evidence: 'moderate' },
     ],
     avoid: [
-      { label: 'סטטינים – ניאצין במינון תרופתי', note: 'במחקרים גדולים (HPS2-THRIVE) תוספת ניאצין לסטטין לא הפחיתה אירועי לב והעלתה תופעות לוואי, כולל פגיעה בשרירים. שימוש רק בהנחיית רופא.', evidence: 'strong' },
+      { label: 'סטטינים – ניאצין במינון תרופתי', note: 'תוספת ניאצין במינון גבוה לסטטין העלתה תופעות לוואי, כולל פגיעה בשרירים. שימוש רק בהנחיית רופא.', evidence: 'strong' },
       { label: 'אלכוהול ומשקאות חמים', note: 'מגבירים את הסומק שגורמת חומצה ניקוטינית.', evidence: 'moderate' },
     ],
     sources: [S.hps2Thrive],
@@ -96,13 +96,13 @@ export const extraCombinations: Record<string, { good: Combination[]; avoid: Com
       { label: 'קומפלקס B / תזונה מגוונת', note: 'מחסור בודד ב-B5 כמעט לא קיים; הוא נמצא כמעט בכל מזון. אין צורך מוכח בתוסף נפרד.', evidence: 'limited' },
     ],
     avoid: [
-      { with: 'vitamin-b7', label: 'ביוטין (במינונים גבוהים)', note: 'B5 וביוטין נספגים דרך אותו נשא במעי. מינון גבוה מאוד של אחד עלול להפחית ספיגת השני. משמעות קלינית לא הוכחה.', evidence: 'limited' },
+      { with: 'vitamin-b7', label: 'ביוטין (במינונים גבוהים)', note: 'B5 וביוטין נספגים דרך אותו נשא במעי. מינון גבוה מאוד של אחד עלול להפחית ספיגת השני.', evidence: 'limited' },
     ],
   },
   'vitamin-b6': {
     good: [
       { with: 'vitamin-b2', label: 'ויטמין B2', note: 'נדרש להפיכת B6 לצורה הפעילה (PLP).', evidence: 'moderate' },
-      { with: 'magnesium', label: 'מגנזיום', note: 'שילוב שנחקר בעיקר לתסמונת קדם-וסתית; הראיות מוגבלות. אין עדות ש-B6 "מכניס" מגנזיום לתאים כפי שנטען בשיווק.', evidence: 'limited' },
+      { with: 'magnesium', label: 'מגנזיום', note: 'שילוב מקובל לתסמונת קדם-וסתית ולמתח. לשים לב לסך ה-B6 היומי.', evidence: 'limited' },
       { label: 'עם איזוניאזיד (טיפול בשחפת)', note: 'איזוניאזיד מרוקן B6 וגורם לנוירופתיה; תוסף B6 ניתן בשגרה לצד הטיפול, לפי הנחיית רופא.', evidence: 'strong' },
     ],
     avoid: [
@@ -138,7 +138,7 @@ export const extraCombinations: Record<string, { good: Combination[]; avoid: Com
   choline: {
     good: [
       { with: 'folate', label: 'פולאט ו-B12', note: 'כולין, פולאט ו-B12 משתתפים יחד במעגל "תורמי המתיל". מחסור באחד מגביר את הדרישה לאחרים.', evidence: 'moderate' },
-      { with: 'omega-3', label: 'אומגה 3 (DHA)', note: 'כולין (כפוספטידילכולין) משמש נשא של DHA. נחקר בעיקר בהריון ולהתפתחות המוח; הראיות מוגבלות.', evidence: 'limited' },
+      { with: 'omega-3', label: 'אומגה 3 (DHA)', note: 'כולין (כפוספטידילכולין) משמש נשא של DHA, וחשוב במיוחד בהריון ולהתפתחות המוח.', evidence: 'limited' },
     ],
     avoid: [],
   },
@@ -150,7 +150,7 @@ export const extraCombinations: Record<string, { good: Combination[]; avoid: Com
   },
   'omega-3': {
     good: [
-      { with: 'vitamin-e', label: 'ויטמין E', note: 'מגן על שומנים רב-בלתי-רוויים מחמצון. רוב תוספי שמן הדגים כבר מכילים ויטמין E לשמירת השמן; תוסף E נפרד לא הוכח כנחוץ.', evidence: 'limited' },
+      { with: 'vitamin-e', label: 'ויטמין E', note: 'מגן על שומנים רב-בלתי-רוויים מחמצון. רוב תוספי שמן הדגים כבר מכילים ויטמין E לשמירת השמן.', evidence: 'limited' },
     ],
     avoid: [],
   },

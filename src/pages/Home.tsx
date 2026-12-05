@@ -155,7 +155,7 @@ export default function Home() {
         </Link>
         <Link to="/search" className="card card-hover flex items-center gap-4 p-5 md:col-span-2">
           <div className="grid h-12 w-12 place-items-center rounded-2xl bg-sage-100 text-sage-700 dark:bg-white/10 dark:text-sage-300"><Search className="h-6 w-6" /></div>
-          <div className="flex-1"><h3 className="font-bold">חיפוש וסינון מתקדם</h3><p className="text-sm muted">לפי שם, תפקיד בגוף, סימני מחסור, מצב רפואי, מקור מזון ורמת ראיות</p></div>
+          <div className="flex-1"><h3 className="font-bold">חיפוש וסינון מתקדם</h3><p className="text-sm muted">לפי שם, תפקיד בגוף, סימני מחסור, מצב רפואי ומקור מזון</p></div>
           <ChevronLeft className="h-5 w-5 muted" />
         </Link>
       </section>
