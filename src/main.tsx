@@ -4,10 +4,11 @@ import './index.css'
 import App from './App'
 import { AppProvider } from './store/AppContext'
 import { initInstallCapture, platform } from './lib/install'
-import { initAnalytics, trackEvent } from './lib/analytics'
+import { initAnalytics, trackEvent, trackVisit } from './lib/analytics'
 
 initInstallCapture()
 initAnalytics()
+trackVisit()
 
 // פתיחה כאפליקציה מותקנת – נספר פעם אחת בכל פתיחה (סשן).
 // התקנה חדשה – נספרת פעם אחת בכל מכשיר, בפתיחה הראשונה של האפליקציה המותקנת (עובד גם באייפון).

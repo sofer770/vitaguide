@@ -6,8 +6,8 @@ import { GC_CODE, setAdmin } from './analytics'
 const KEY_TOKEN = 'vg-admin-token'
 const API = `https://${GC_CODE}.goatcounter.com/api/v0`
 
-/** תחילת המדידה: דצמבר 2026 */
-export const COUNTING_START = '2026-12-01'
+/** תחילת המדידה (הפעלת המונה) */
+export const COUNTING_START = '2026-12-04'
 
 /** קוד מוצפן של המפתח, נוצר בדף המנהל ("סיסמה קצרה"). ריק = עדיין לא הוגדרה סיסמה קצרה. */
 export const ADMIN_LOCK = 'HlwihAftnUneJfHMoUGDzw==.Wy59+qiRzXdYkiQl.YSjVR1Uvy1XQWG2cSIxxPhcag5bcJSob1WxrQm9BL0lhv3y2nRgBC+1sFHh+5EtYJQSYAkzrVTQ6QTNCRDEtTh4bLQ=='
@@ -76,105 +76,94 @@ function range(from: string, to: string) {
   return p
 }
 
-type TotalRes = { total?: number; total_events?: number; stats?: { day: string; daily?: number; hourly?: number[] }[] }
-type HitsRes = { hits?: { path: string; title?: string; event?: boolean; count?: number; stats?: { day: string; daily?: number; hourly?: number[] }[] }[]; more?: boolean }
-type ListRes = { stats?: { id?: string; name: string; count: number }[]; more?: boolean }
+type DayStat = { day: string; daily?: number; hourly?: number[] }
+type TotalRes = { total?: number; total_events?: number; stats?: DayStat[] }
+type HitsRes = { hits?: { path: string; event?: boolean; count?: number; stats?: DayStat[] }[]; more?: boolean }
 
-export type Row = { name: string; count: number }
-export type DayRow = { day: string; visitors: number; installs: number; launches: number; apk: number }
-export type Stats = {
-  from: string; to: string
-  visitors: number; events: number
-  daily: DayRow[]
-  pages: Row[]; events_: Row[]
-  installs: number; launches: number; apk: number
-  browsers: Row[]; systems: Row[]; sizes: Row[]; locations: Row[]; refs: Row[]
-}
-
-const dayCount = (s: { daily?: number; hourly?: number[] }) => s.daily || (s.hourly ?? []).reduce((a, b) => a + b, 0)
-
-/** שמות ידידותיים לאירועים */
-export const EVENT_NAMES: Record<string, string> = {
-  'installed-android-apk': 'התקנה חדשה: אפליקציית אנדרואיד (APK)',
-  'installed-pwa-ios': 'התקנה חדשה: אייפון/אייפד',
-  'installed-pwa-android': 'התקנה חדשה: אנדרואיד (מהדפדפן)',
-  'installed-pwa-desktop': 'התקנה חדשה: מחשב',
-  'install-done': 'התקנה הושלמה (דפדפן כרום/אדג׳)',
-  'install-accepted': 'אישור בחלון ההתקנה',
-  'install-dismissed': 'ביטול בחלון ההתקנה',
-  'install-help-ios': 'נפתחו הוראות התקנה לאייפון',
-  'install-help-generic': 'נפתחו הוראות התקנה',
-  'apk-download': 'הורדת APK לאנדרואיד',
-  'launch-android-apk': 'פתיחה: אפליקציית אנדרואיד (APK)',
-  'launch-pwa-ios': 'פתיחה: מותקנת באייפון/אייפד',
-  'launch-pwa-android': 'פתיחה: מותקנת באנדרואיד (מהדפדפן)',
-  'launch-pwa-desktop': 'פתיחה: מותקנת במחשב',
-  'contact-whatsapp': 'יצירת קשר: וואטסאפ',
-  'contact-phone': 'יצירת קשר: שיחה',
-  'share-item': 'שיתוף כרטיס',
-}
-const SIZE_NAMES: Record<string, string> = { phone: 'טלפון', largephone: 'טלפון גדול', tablet: 'טאבלט', desktop: 'מחשב', desktophd: 'מחשב (מסך גדול)', unknown: 'לא ידוע' }
-
+const dayCount = (s: DayStat) => s.daily || (s.hourly ?? []).reduce((a, b) => a + b, 0)
 const clean = (p: string) => p.replace(/^\//, '')
 
-export async function fetchStats(from: string, to: string, onProgress?: (n: number) => void): Promise<Stats> {
-  const r = range(from, to)
-  const steps = 8
-  let done = 0
-  const tick = () => onProgress?.(++done / steps)
+/** מהיום הזה פועלים המונים החדשים (מבקר חדש, מקור, מבקר יומי, פתיחה). לפניו: הערכה לפי סך המבקרים. */
+export const TRACK_START = '2026-12-10'
 
-  const total = await api<TotalRes>('/stats/total', r); tick()
-  const hits = await api<HitsRes>('/stats/hits', { ...r, limit: '200', daily: 'true' }); tick()
-  const list = async (page: string) => { const x = await api<ListRes>(`/stats/${page}`, { ...r, limit: '20' }); tick(); return (x.stats ?? []).map((s) => ({ name: s.name || 'לא ידוע', count: s.count })) }
-  const browsers = await list('browsers')
-  const systems = await list('systems')
-  const sizes = (await list('sizes')).map((s) => ({ ...s, name: SIZE_NAMES[s.name.toLowerCase()] ?? s.name }))
-  const locations = await list('locations')
-  const refs = await list('toprefs')
-  done = steps - 1; tick()
-
-  // ימים בטווח (כולל ימים ריקים)
-  const byDay = new Map<string, DayRow>()
-  for (let d = from; d <= to; d = addDays(d, 1)) byDay.set(d, { day: d, visitors: 0, installs: 0, launches: 0, apk: 0 })
-  for (const s of total.stats ?? []) { const row = byDay.get(s.day); if (row) row.visitors += dayCount(s) }
-
-  const pages: Row[] = []
-  const events: Row[] = []
-  let installs = 0, launches = 0, apk = 0
-  for (const h of hits.hits ?? []) {
-    const p = clean(h.path)
-    const n = Math.max(h.count ?? 0, (h.stats ?? []).reduce((a, s) => a + dayCount(s), 0))
-    if (!n) continue
-    if (h.event) {
-      events.push({ name: EVENT_NAMES[p] ?? h.title ?? p, count: n })
-      const kind = p.startsWith('installed-') ? 'installs' : p.startsWith('launch-') ? 'launches' : p === 'apk-download' ? 'apk' : null
-      if (kind === 'installs') installs += n; else if (kind === 'launches') launches += n; else if (kind === 'apk') apk += n
-      if (kind) for (const s of h.stats ?? []) { const row = byDay.get(s.day); if (row) row[kind] += dayCount(s) }
-    } else {
-      pages.push({ name: h.title && h.title !== h.path ? `${h.title}` : '/' + p, count: n })
-    }
-  }
-  pages.sort((a, b) => b.count - a.count)
-  events.sort((a, b) => b.count - a.count)
-
-  return {
-    from, to,
-    visitors: Math.max(0, (total.total ?? 0) - (total.total_events ?? 0)),
-    events: total.total_events ?? 0,
-    daily: [...byDay.values()].sort((a, b) => b.day.localeCompare(a.day)),
-    pages: pages.slice(0, 25), events_: events,
-    installs, launches, apk,
-    browsers, systems, sizes, locations, refs,
-  }
+export type DashDay = { day: string; visitors: number; fresh: number | null; opens: number | null; icon: number; installs: number }
+export type Source = { name: string; today: number; d30: number; all: number }
+export type Dashboard = {
+  from: string
+  totals: { visitors: number; installs: number; opens: number }
+  today: DashDay
+  sources: Source[]
+  days: DashDay[] // 30 הימים האחרונים, מהחדש לישן
 }
 
-/** מבקרים לפי יום מתחילת המדידה, לכרטיסי הסיכום (היום / שבוע / חודש / סה"כ) */
-export async function fetchSummary(): Promise<{ today: number; week: number; month: number; all: number }> {
+export const SOURCE_NAMES: Record<string, string> = {
+  direct: 'קישור ישיר (וואטסאפ, הודעה, מועדפים)',
+  'el-habriut.co.il': 'האתר el-habriut.co.il',
+  google: 'גוגל',
+  facebook: 'פייסבוק',
+  instagram: 'אינסטגרם',
+}
+
+export async function fetchDashboard(): Promise<Dashboard> {
   const to = ymd(new Date())
-  const t = await api<TotalRes>('/stats/total', range(COUNTING_START, to))
-  const m = new Map((t.stats ?? []).map((s) => [s.day, dayCount(s)]))
-  const sum = (days: number) => { let n = 0; for (let i = 0; i < days; i++) n += m.get(addDays(to, -i)) ?? 0; return n }
-  return { today: sum(1), week: sum(7), month: sum(30), all: [...m.values()].reduce((a, b) => a + b, 0) }
+  const r = range(COUNTING_START, to)
+  const total = await api<TotalRes>('/stats/total', r)
+  const hits = await api<HitsRes>('/stats/hits', { ...r, limit: '200', daily: 'true' })
+
+  const totalByDay = new Map<string, number>()
+  for (const s of total.stats ?? []) totalByDay.set(s.day, (totalByDay.get(s.day) ?? 0) + dayCount(s))
+
+  // אירוע -> יום -> מספר
+  const ev = new Map<string, Map<string, number>>()
+  for (const h of hits.hits ?? []) {
+    if (!h.event) continue
+    const p = clean(h.path)
+    const m = ev.get(p) ?? new Map<string, number>()
+    for (const s of h.stats ?? []) { const n = dayCount(s); if (n) m.set(s.day, (m.get(s.day) ?? 0) + n) }
+    ev.set(p, m)
+  }
+  const on = (pred: (p: string) => boolean, day: string) => { let n = 0; for (const [p, m] of ev) if (pred(p)) n += m.get(day) ?? 0; return n }
+  const is = (name: string) => (p: string) => p === name
+
+  const dayRow = (day: string): DashDay => {
+    const tracked = day >= TRACK_START
+    return {
+      day,
+      visitors: tracked ? on(is('visit-day'), day) : totalByDay.get(day) ?? 0,
+      fresh: tracked ? on(is('new-visitor'), day) : null,
+      opens: tracked ? on(is('open'), day) : null,
+      icon: on((p) => p.startsWith('launch-'), day),
+      installs: on((p) => p.startsWith('installed-'), day),
+    }
+  }
+
+  const all: DashDay[] = []
+  for (let d = COUNTING_START; d <= to; d = addDays(d, 1)) all.push(dayRow(d))
+  const sum = (f: (x: DashDay) => number) => all.reduce((a, x) => a + f(x), 0)
+
+  const from30 = addDays(to, -29)
+  const sources: Source[] = []
+  for (const [p, m] of ev) {
+    if (!p.startsWith('new-from-')) continue
+    const key = p.slice('new-from-'.length)
+    let t = 0, d30 = 0, a = 0
+    for (const [day, n] of m) { if (day < TRACK_START) continue; a += n; if (day >= from30) d30 += n; if (day === to) t += n }
+    if (a) sources.push({ name: SOURCE_NAMES[key] ?? key, today: t, d30, all: a })
+  }
+  sources.sort((x, y) => y.all - x.all)
+
+  return {
+    from: COUNTING_START,
+    totals: {
+      // לפני תחילת המונים החדשים: סך המבקרים היומי משמש הערכה למכשירים ולפתיחות
+      visitors: sum((x) => x.fresh ?? x.visitors),
+      installs: sum((x) => x.installs),
+      opens: sum((x) => x.opens ?? x.visitors),
+    },
+    today: all[all.length - 1],
+    sources,
+    days: all.filter((x) => x.day >= from30).reverse(),
+  }
 }
 
 // ---- סיסמה קצרה: המפתח הארוך מוצפן בסיסמה (PBKDF2 + AES-GCM) ----

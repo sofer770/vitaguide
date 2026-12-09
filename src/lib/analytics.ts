@@ -70,3 +70,39 @@ export function trackEvent(name: string, title?: string) {
   if (!enabled()) return
   send({ path: name, title: title ?? name, event: true })
 }
+
+// ---- מונים בסגנון "מטבח חי": מבקר חדש + מקור, מבקר יומי, פתיחה ----
+const dayKey = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}` }
+
+/** מקור ההגעה של מבקר חדש, לפי הדף שממנו הגיע */
+function source(): string {
+  try {
+    const r = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : ''
+    if (!r || r === location.hostname) return 'direct'
+    if (/(^|\.)google\./.test(r)) return 'google'
+    if (/facebook\.com$/.test(r)) return 'facebook'
+    if (/instagram\.com$/.test(r)) return 'instagram'
+    return r
+  } catch { return 'direct' }
+}
+
+/** נקרא פעם אחת בפתיחת האפליקציה */
+export function trackVisit() {
+  if (!enabled()) return
+  try {
+    const today = dayKey()
+    if (!localStorage.getItem('vg-visitor')) {
+      localStorage.setItem('vg-visitor', today)
+      trackEvent('new-visitor', 'מבקר חדש')
+      trackEvent(`new-from-${source()}`, 'מקור מבקר חדש')
+    }
+    if (localStorage.getItem('vg-visit-day') !== today) {
+      localStorage.setItem('vg-visit-day', today)
+      trackEvent('visit-day', 'מבקר יומי')
+    }
+    if (!sessionStorage.getItem('vg-open')) {
+      sessionStorage.setItem('vg-open', '1')
+      trackEvent('open', 'פתיחה')
+    }
+  } catch { /* */ }
+}
