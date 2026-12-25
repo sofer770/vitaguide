@@ -12,7 +12,7 @@ export default defineConfig({
       injectRegister: false,
       includeAssets: ['icons/*.png', 'icons/*.svg'],
       manifest: {
-        id: './',
+        id: '/vitaguide/', // מזהה ייחודי: כמה אפליקציות יושבות באותה כתובת (sofer770.github.io)
         name: 'VitaGuide – ויטמינים ותוספי תזונה',
         short_name: 'VitaGuide',
         description: 'המדריך המקיף לוויטמינים, מינרלים ותוספי תזונה, בעברית ועם מקורות מדעיים',
