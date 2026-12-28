@@ -5,10 +5,14 @@ import App from './App'
 import { AppProvider } from './store/AppContext'
 import { initInstallCapture, platform } from './lib/install'
 import { initAnalytics, trackEvent, trackVisit } from './lib/analytics'
+import { markInstalled, trackOpen } from './lib/events'
+import { getUser } from './lib/auth'
 
 initInstallCapture()
 initAnalytics()
 trackVisit()
+try { trackOpen(platform.isStandalone() || platform.isNative(), getUser()?.sub) } catch { /* */ }
+addEventListener('appinstalled', () => markInstalled())
 
 // פתיחה כאפליקציה מותקנת – נספר פעם אחת בכל פתיחה (סשן).
 // התקנה חדשה – נספרת פעם אחת בכל מכשיר, בפתיחה הראשונה של האפליקציה המותקנת (עובד גם באייפון).

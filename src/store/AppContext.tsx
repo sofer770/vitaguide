@@ -1,6 +1,7 @@
 // מצב גלובלי: מועדפים, נצפו לאחרונה, ערכת נושא, רשימת השוואה וסטטוס רשת.
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { storage } from '../lib/storage'
+import { bump } from '../lib/events'
 
 type Theme = 'light' | 'dark'
 interface Ctx {
@@ -53,14 +54,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
     storage.addRecent(id)
   }, [])
   const setCompare = useCallback((ids: string[]) => setCompareState(ids.slice(0, 3)), [])
-  const toggleCompare = useCallback((id: string) => setCompareState((c) => (c.includes(id) ? c.filter((x) => x !== id) : [...c, id].slice(-3))), [])
+  const toggleCompare = useCallback((id: string) => setCompareState((c) => { if (!c.includes(id)) bump('compareAdds'); return c.includes(id) ? c.filter((x) => x !== id) : [...c, id].slice(-3) }), [])
 
   const value = useMemo<Ctx>(() => ({
     favorites,
     isFavorite: (id) => favorites.includes(id),
     toggleFavorite: (id) => {
       if (favorites.includes(id)) { setFavorites((f) => f.filter((x) => x !== id)); storage.removeFavorite(id) }
-      else { setFavorites((f) => [id, ...f]); storage.addFavorite(id) }
+      else { setFavorites((f) => [id, ...f]); storage.addFavorite(id); bump('favAdds') }
     },
     recent,
     addRecent,

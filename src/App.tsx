@@ -1,5 +1,8 @@
 import { lazy, Suspense } from 'react'
-import { HashRouter, Routes, Route } from 'react-router-dom'
+import { HashRouter, Routes, Route, useLocation } from 'react-router-dom'
+import type { ReactNode } from 'react'
+import { useUser, loginRequired } from './lib/auth'
+import Gate from './pages/Gate'
 import Layout from './components/Layout'
 import Home from './pages/Home'
 
@@ -22,9 +25,18 @@ const Loading = () => (
   </div>
 )
 
+// הכניסה לאפליקציה היא עם Google בלבד. "אודות" פתוח גם בלי כניסה (פרטיות).
+function Guard({ children }: { children: ReactNode }) {
+  const user = useUser()
+  const loc = useLocation()
+  if (!user && loginRequired() && loc.pathname !== '/about') return <Gate />
+  return <>{children}</>
+}
+
 export default function App() {
   return (
     <HashRouter>
+      <Guard>
       <Layout>
         <Suspense fallback={<Loading />}>
           <Routes>
@@ -44,6 +56,7 @@ export default function App() {
           </Routes>
         </Suspense>
       </Layout>
+      </Guard>
     </HashRouter>
   )
 }

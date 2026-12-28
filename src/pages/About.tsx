@@ -1,12 +1,13 @@
 // אודות, מתודולוגיה, מקורות והגדרות
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { Info, Moon, Sun, Trash2, ShieldCheck, Database, RefreshCw, Download, BarChart3 } from 'lucide-react'
+import { Info, Moon, Sun, Trash2, ShieldCheck, Database, RefreshCw, Download, BarChart3, LogOut, UserRound } from 'lucide-react'
 import { CONTENT_VERSION, EVIDENCE_META } from '../data'
 import { useApp } from '../store/AppContext'
 import { storage } from '../lib/storage'
 import { isAdmin, setAdmin } from '../lib/analytics'
 import { useShowEvidence, setShowEvidence } from '../lib/prefs'
+import { useUser, logout } from '../lib/auth'
 import { PageHeader, EvidenceBadge } from '../components/ui'
 import { DISCLAIMER } from '../components/Layout'
 import type { Evidence } from '../types/nutrient'
@@ -16,6 +17,7 @@ export default function About() {
   const [cleared, setCleared] = useState(false)
   const [confirm, setConfirm] = useState(false)
   const showEv = useShowEvidence()
+  const user = useUser()
   // כניסת מנהל: 5 הקשות על "גרסת תוכן" פותחות את דף הסטטיסטיקה (והמכשיר עובר למצב מנהל שלא נספר)
   const nav = useNavigate()
   const [admin, setAdminState] = useState(isAdmin)
@@ -42,6 +44,17 @@ export default function About() {
             <button type="button" className="btn-ghost text-xs" onClick={() => { setAdmin(false); setAdminState(false) }}>ביטול מצב מנהל</button>
           </div>
         </div>
+      )}
+
+      {user && (
+        <section id="account" className="card flex flex-wrap items-center gap-3 p-5" aria-labelledby="acc">
+          {user.pic ? <img src={user.pic} alt="" referrerPolicy="no-referrer" className="h-12 w-12 rounded-full" /> : <UserRound className="h-10 w-10 text-teal-600" />}
+          <div className="min-w-0 flex-1">
+            <h2 id="acc" className="font-bold">{user.name || 'החשבון שלי'}</h2>
+            <p className="truncate text-sm muted" dir="ltr">{user.email}</p>
+          </div>
+          <button type="button" className="btn-ghost" onClick={() => { logout(); nav('/') }}><LogOut className="h-4 w-4" /> התנתקות</button>
+        </section>
       )}
 
       <section className="card border-s-4 border-amber-400 p-5" aria-labelledby="disc">
@@ -96,8 +109,13 @@ export default function About() {
 
       <section className="card p-5 text-sm leading-relaxed" aria-labelledby="privacy">
         <h2 id="privacy" className="mb-2 font-bold">פרטיות</h2>
-        <p>האפליקציה אינה אוספת מידע אישי ואינה דורשת הרשמה. מועדפים, היסטוריית צפייה וחיפושים נשמרים במכשיר בלבד (IndexedDB) ואפשר למחוק אותם בכל רגע.</p>
-        <p className="mt-2">לשיפור האפליקציה נאספת סטטיסטיקת שימוש אנונימית בלבד (GoatCounter): אילו עמודים נצפו, סוג הדפדפן והמכשיר, מדינה, ומספר ההתקנות. לא נעשה שימוש בעוגיות, ולא נאסף מידע שמזהה אדם, כמו שם, כתובת IP מלאה או מילות חיפוש.</p>
+        <ul className="space-y-1.5">
+          <li>• הכניסה לאפליקציה היא עם חשבון Google. האפליקציה מקבלת מ-Google רק שם, כתובת מייל ותמונת פרופיל, לצורך זיהוי בלבד.</li>
+          <li>• אין לאפליקציה גישה לתיבת הדואר, לקבצים או לאנשי הקשר שלך.</li>
+          <li>• השם וכתובת המייל נשמרים אצל מפעיל האפליקציה (המרכז לבריאות טבעית) לצורך ניהול המשתמשים בלבד, ואינם מועברים לגורם אחר.</li>
+          <li>• מועדפים, היסטוריית צפייה וחיפושים נשמרים במכשיר בלבד, ואפשר למחוק אותם בכל רגע.</li>
+          <li>• לשיפור האפליקציה נאספת סטטיסטיקת שימוש: אילו עמודים נצפו, מה חיפשו, סוג המכשיר ומספר הפתיחות. לכל מכשיר מזהה אקראי. לא נעשה שימוש בעוגיות ולא נשמרות כתובות IP.</li>
+        </ul>
       </section>
     </div>
   )

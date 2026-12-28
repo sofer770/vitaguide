@@ -6,6 +6,8 @@
 /** הקוד שנבחר בהרשמה ל-GoatCounter. ריק = הסטטיסטיקה כבויה. */
 export const GC_CODE = 'vitaguide'
 
+import { isAdmin, setAdminDevice } from './events'
+
 type GC = { count: (v: { path: string; title?: string; event?: boolean }) => void }
 declare global { interface Window { goatcounter?: GC & { no_onload?: boolean } } }
 
@@ -14,13 +16,8 @@ let loaded = false
 
 // ---- מצב מנהל: המכשיר הזה לא נספר ----
 // הפעלה: פתיחת הכתובת עם ?stats=off (ביטול: ?stats=on), או 5 הקשות על "גרסת תוכן" בעמוד "אודות".
-const ADMIN_KEY = 'vg-admin-no-stats'
-export function isAdmin() {
-  try { return localStorage.getItem(ADMIN_KEY) === '1' } catch { return false }
-}
-export function setAdmin(on: boolean) {
-  try { if (on) localStorage.setItem(ADMIN_KEY, '1'); else localStorage.removeItem(ADMIN_KEY) } catch { /* */ }
-}
+export { isAdmin } from './events'
+export const setAdmin = (on: boolean) => setAdminDevice(on)
 function applyStatsParam() {
   try {
     const u = new URL(location.href)

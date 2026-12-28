@@ -7,6 +7,8 @@ import { useApp } from '../store/AppContext'
 import Footer from './Footer'
 import UpdatePrompt from './UpdatePrompt'
 import { trackPage, isAdmin } from '../lib/analytics'
+import { logEvent } from '../lib/events'
+import { useUser } from '../lib/auth'
 import { getItem, guides } from '../data'
 
 const NAV = [
@@ -46,6 +48,18 @@ function BackButton() {
   )
 }
 
+function UserChip() {
+  const u = useUser()
+  if (!u) return null
+  const first = (u.name || u.email).trim().split(/\s+/)[0]
+  return (
+    <Link to="/about#account" className="flex h-10 items-center gap-1.5 rounded-xl px-2 hover:bg-navy-900/5 dark:hover:bg-white/10" aria-label={`החשבון של ${u.name || u.email}`}>
+      {u.pic ? <img src={u.pic} alt="" referrerPolicy="no-referrer" className="h-7 w-7 rounded-full" /> : <span className="grid h-7 w-7 place-items-center rounded-full bg-teal-600 text-sm font-bold text-white">{first[0]}</span>}
+      <span className="hidden text-sm font-semibold sm:inline">{first}</span>
+    </Link>
+  )
+}
+
 function TopBar() {
   const { theme, toggleTheme, compare } = useApp()
   const loc = useLocation()
@@ -64,6 +78,7 @@ function TopBar() {
             </Link>
           )}
           <Link to="/search" className="grid h-10 w-10 place-items-center rounded-xl hover:bg-navy-900/5 md:hidden dark:hover:bg-white/10" aria-label="חיפוש"><Search className="h-5 w-5" /></Link>
+          <UserChip />
           <button type="button" onClick={toggleTheme} className="grid h-10 w-10 place-items-center rounded-xl hover:bg-navy-900/5 dark:hover:bg-white/10" aria-label={theme === 'dark' ? 'מעבר למצב בהיר' : 'מעבר למצב כהה'}>
             {theme === 'dark' ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
           </button>
@@ -150,7 +165,11 @@ export default function Layout({ children }: { children: ReactNode }) {
     const p = loc.pathname
     const item = p.startsWith('/item/') ? getItem(p.slice(6)) : undefined
     const guide = p.startsWith('/guides/') ? guides.find((g) => g.id === p.slice(8)) : undefined
-    if (p !== '/stats') trackPage(p, item ? item.nameHe : guide ? guide.title : PAGE_TITLES[p] ?? p)
+    if (p === '/stats') return
+    trackPage(p, item ? item.nameHe : guide ? guide.title : PAGE_TITLES[p] ?? p)
+    if (p.startsWith('/item/')) logEvent('view', 'item', p.slice(6))
+    else if (p.startsWith('/guides/')) logEvent('view', 'guide', p.slice(8))
+    else logEvent('view', p === '/' ? 'home' : p.slice(1).split('/')[0])
   }, [loc.pathname])
   return (
     <div className="flex min-h-dvh">

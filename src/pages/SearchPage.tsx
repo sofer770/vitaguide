@@ -1,5 +1,6 @@
 // מסך חיפוש וסינון: חיפוש חופשי + מסננים + היסטוריית חיפוש מקומית
 import { useEffect, useMemo, useState } from 'react'
+import { logEvent } from '../lib/events'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { Search as SearchIcon, History, Trash2, SlidersHorizontal } from 'lucide-react'
 import { items } from '../data'
@@ -53,6 +54,14 @@ export default function SearchPage() {
     if (!q.trim()) return items.filter(f.test).map((item) => ({ item, fields: [] as string[] }))
     return search(q).filter((h) => f.test(h.item))
   }, [q, f])
+  // סטטיסטיקה: מילת החיפוש ומספר התוצאות (אחרי שהמשתמש סיים להקליד)
+  const nRes = results.length
+  useEffect(() => {
+    const k = q.trim().slice(0, 40)
+    if (k.length < 2) return
+    const t = setTimeout(() => logEvent('search', k, nRes), 1500)
+    return () => clearTimeout(t)
+  }, [q, nRes])
 
   return (
     <div>
