@@ -364,7 +364,7 @@ export default function Stats() {
     <div className="mx-auto max-w-4xl space-y-4">
       {header}
       {adminBar}
-      <p className="rounded-xl bg-sky-50 p-3 text-sm dark:bg-sky-400/10">מחובר לגיליון הסטטיסטיקה: מוצגים נתוני כל המשתמשים מכל המכשירים.</p>
+      <p className="rounded-xl bg-sky-50 p-3 text-sm dark:bg-sky-400/10">מחובר לגיליון הסטטיסטיקה: מוצגים נתוני כל המשתמשים מכל המכשירים.{remote?.sheet && <> <a className={linkBtn} href={remote.sheet} target="_blank" rel="noopener">פתיחת הגיליון</a></>}</p>
 
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3">
         <Kpi n={nDev} t="מבקרים (מכשירים)" s="מכשירים שונים שפתחו את האפליקציה" />

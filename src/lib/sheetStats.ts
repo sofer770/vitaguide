@@ -2,7 +2,7 @@
 import { STATS_URL } from './config'
 import { deviceId, isAdmin, todayKey, type Ev } from './events'
 
-export type Remote = { ok: boolean; error?: string; ver?: number; events?: Ev[] }
+export type Remote = { ok: boolean; error?: string; ver?: number; events?: Ev[]; sheet?: string }
 
 export async function fetchRemote(pass: string): Promise<Remote> {
   const u = STATS_URL + (STATS_URL.includes('?') ? '&' : '?') + 'action=stats&pass=' + encodeURIComponent(pass) + '&_=' + Date.now()

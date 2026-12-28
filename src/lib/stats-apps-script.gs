@@ -1,18 +1,29 @@
 /**
  * VitaGuide | שרת סטטיסטיקה בגיליון Google
- * הוראות: הרחבות ← Apps Script, הדביקו את הקוד, שמרו,
+ * הוראות: הרחבות ← Apps Script (או script.google.com), הדביקו את הקוד, שמרו,
  * ואז: פריסה ← פריסה חדשה ← אפליקציית אינטרנט (הפעלה בתור: אני, גישה: כל אחד).
  * את כתובת ה-exec שולחים למפתח, או מדביקים ב-STATS_URL בקובץ src/lib/config.ts.
  * הסיסמה ההתחלתית: 1234 (מחליפים מיד מתוך עמוד הסטטיסטיקה באפליקציה).
  * בעדכון גרסה: פריסה ← ניהול פריסות ← עיפרון ← גרסה: "גרסה חדשה" ← פריסה.
  */
-const VER = 1;
+const VER = 2;
 const SHEET = 'events';
 const HEAD = ['time', 'day', 'device', 'type', 'a', 'b', 'c'];
 const TYPES = ['open', 'install', 'login', 'view', 'search', 'act', 'admin', 'unadmin'];
 
+/* הגיליון: אם הקוד נפתח מתוך גיליון (הרחבות ← Apps Script) משתמשים בו.
+   אחרת נוצר פעם אחת גיליון בשם "VitaGuide - נתוני סטטיסטיקה" בתיקייה הראשית של Google Drive. */
+function ss_() {
+  const active = SpreadsheetApp.getActiveSpreadsheet();
+  if (active) return active;
+  const props = PropertiesService.getScriptProperties(), id = props.getProperty('SHEET_ID');
+  if (id) { try { return SpreadsheetApp.openById(id); } catch (err) { /* הגיליון נמחק: יוצרים חדש */ } }
+  const ss = SpreadsheetApp.create('VitaGuide - נתוני סטטיסטיקה');
+  props.setProperty('SHEET_ID', ss.getId());
+  return ss;
+}
 function sheet_() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = ss_();
   let sh = ss.getSheetByName(SHEET);
   if (!sh) { sh = ss.insertSheet(SHEET); sh.appendRow(HEAD); sh.setFrozenRows(1); }
   return sh;
@@ -44,8 +55,10 @@ function doPost(e) {
 function doGet(e) {
   const p = e.parameter || {};
   if (p.action !== 'stats') return out_({ ok: true, service: 'vitaguide-stats', ver: VER });
+  // כתובת הגיליון מוצגת רק למי שיודע את הסיסמה
   if (String(p.pass) !== pass_()) return out_({ ok: false, error: 'bad' });
-  return out_({ ok: true, ver: VER, events: events_() });
+  const events = events_();
+  return out_({ ok: true, ver: VER, events: events, sheet: ss_().getUrl() });
 }
 
 /* מחיקת נרשמים מדף הסטטיסטיקה: מוחק את שורות הכניסה שלהם.
